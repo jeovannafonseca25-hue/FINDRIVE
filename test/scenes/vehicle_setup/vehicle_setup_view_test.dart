@@ -1,9 +1,9 @@
 import 'package:carteira_design_system/carteira_design_system.dart';
-import 'package:carteira_digital/core/models/vehicle_model.dart';
-import 'package:carteira_digital/scenes/vehicle_setup/server_vehicle_setup.dart';
-import 'package:carteira_digital/scenes/vehicle_setup/vehicle_setup_coordinator.dart';
-import 'package:carteira_digital/scenes/vehicle_setup/vehicle_setup_factory.dart';
-import 'package:carteira_digital/scenes/vehicle_setup/vehicle_setup_view.dart';
+import 'package:findrive/core/models/vehicle_model.dart';
+import 'package:findrive/scenes/vehicle_setup/server_vehicle_setup.dart';
+import 'package:findrive/scenes/vehicle_setup/vehicle_setup_coordinator.dart';
+import 'package:findrive/scenes/vehicle_setup/vehicle_setup_factory.dart';
+import 'package:findrive/scenes/vehicle_setup/vehicle_setup_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

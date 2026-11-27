@@ -1,9 +1,9 @@
 import 'package:carteira_design_system/carteira_design_system.dart';
-import 'package:carteira_digital/core/models/maintenance_model.dart';
-import 'package:carteira_digital/scenes/maintenance_vault/maintenance_vault_coordinator.dart';
-import 'package:carteira_digital/scenes/maintenance_vault/maintenance_vault_factory.dart';
-import 'package:carteira_digital/scenes/maintenance_vault/maintenance_vault_view.dart';
-import 'package:carteira_digital/scenes/maintenance_vault/server_maintenance_vault.dart';
+import 'package:findrive/core/models/maintenance_model.dart';
+import 'package:findrive/scenes/maintenance_vault/maintenance_vault_coordinator.dart';
+import 'package:findrive/scenes/maintenance_vault/maintenance_vault_factory.dart';
+import 'package:findrive/scenes/maintenance_vault/maintenance_vault_view.dart';
+import 'package:findrive/scenes/maintenance_vault/server_maintenance_vault.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,8 +1,8 @@
 import 'package:carteira_design_system/carteira_design_system.dart';
-import 'package:carteira_digital/scenes/smart_shift/server_smart_shift.dart';
-import 'package:carteira_digital/scenes/smart_shift/smart_shift_coordinator.dart';
-import 'package:carteira_digital/scenes/smart_shift/smart_shift_factory.dart';
-import 'package:carteira_digital/scenes/smart_shift/smart_shift_view.dart';
+import 'package:findrive/scenes/smart_shift/server_smart_shift.dart';
+import 'package:findrive/scenes/smart_shift/smart_shift_coordinator.dart';
+import 'package:findrive/scenes/smart_shift/smart_shift_factory.dart';
+import 'package:findrive/scenes/smart_shift/smart_shift_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

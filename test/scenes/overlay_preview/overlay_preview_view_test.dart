@@ -1,8 +1,8 @@
 import 'package:carteira_design_system/carteira_design_system.dart';
-import 'package:carteira_digital/scenes/overlay_preview/overlay_preview_coordinator.dart';
-import 'package:carteira_digital/scenes/overlay_preview/overlay_preview_factory.dart';
-import 'package:carteira_digital/scenes/overlay_preview/overlay_preview_view.dart';
-import 'package:carteira_digital/scenes/overlay_preview/server_overlay_preview.dart';
+import 'package:findrive/scenes/overlay_preview/overlay_preview_coordinator.dart';
+import 'package:findrive/scenes/overlay_preview/overlay_preview_factory.dart';
+import 'package:findrive/scenes/overlay_preview/overlay_preview_view.dart';
+import 'package:findrive/scenes/overlay_preview/server_overlay_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

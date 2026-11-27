@@ -1,9 +1,9 @@
 import 'package:carteira_design_system/carteira_design_system.dart';
-import 'package:carteira_digital/scenes/login/login_coordinator.dart';
-import 'package:carteira_digital/scenes/login/login_factory.dart';
-import 'package:carteira_digital/scenes/login/login_view.dart';
-import 'package:carteira_digital/scenes/login/login_view_model.dart';
-import 'package:carteira_digital/scenes/login/server_login.dart';
+import 'package:findrive/scenes/login/login_coordinator.dart';
+import 'package:findrive/scenes/login/login_factory.dart';
+import 'package:findrive/scenes/login/login_view.dart';
+import 'package:findrive/scenes/login/login_view_model.dart';
+import 'package:findrive/scenes/login/server_login.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

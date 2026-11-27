@@ -1,10 +1,10 @@
 import 'package:carteira_design_system/carteira_design_system.dart';
-import 'package:carteira_digital/core/models/goal_model.dart';
-import 'package:carteira_digital/scenes/goal_calculator/goal_calculator_coordinator.dart';
-import 'package:carteira_digital/scenes/goal_calculator/goal_calculator_factory.dart';
-import 'package:carteira_digital/scenes/goal_calculator/goal_calculator_view.dart';
-import 'package:carteira_digital/scenes/goal_calculator/goal_calculator_view_model.dart';
-import 'package:carteira_digital/scenes/goal_calculator/server_goal_calculator.dart';
+import 'package:findrive/core/models/goal_model.dart';
+import 'package:findrive/scenes/goal_calculator/goal_calculator_coordinator.dart';
+import 'package:findrive/scenes/goal_calculator/goal_calculator_factory.dart';
+import 'package:findrive/scenes/goal_calculator/goal_calculator_view.dart';
+import 'package:findrive/scenes/goal_calculator/goal_calculator_view_model.dart';
+import 'package:findrive/scenes/goal_calculator/server_goal_calculator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
