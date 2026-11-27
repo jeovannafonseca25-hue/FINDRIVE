@@ -1,4 +1,5 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
+import 'package:findrive/core/network/api_exception.dart';
 import 'package:findrive/scenes/login/login_coordinator.dart';
 import 'package:findrive/scenes/login/login_factory.dart';
 import 'package:findrive/scenes/login/login_view.dart';
@@ -9,6 +10,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 class _FakeServerLogin implements ServerLogin {
   int calls = 0;
+  int registerCalls = 0;
+  ApiException? error;
 
   @override
   Future<void> fetchLogin({
@@ -16,6 +19,16 @@ class _FakeServerLogin implements ServerLogin {
     required String password,
   }) async {
     calls++;
+    if (error != null) throw error!;
+  }
+
+  @override
+  Future<void> register({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    registerCalls++;
   }
 }
 
@@ -60,5 +73,56 @@ void main() {
 
     expect(viewModel.email, 'a@b.com');
     expect(server.calls, 0);
+  });
+
+  testWidgets('register mode shows the name field and calls register', (
+    tester,
+  ) async {
+    final server = _FakeServerLogin();
+    final coordinator = _FakeLoginCoordinator();
+    final viewModel = LoginViewModel(
+      serverLogin: server,
+      coordinator: coordinator,
+    );
+    await tester.pumpWidget(_app(LoginView(viewModel: viewModel)));
+
+    expect(find.byKey(const Key('login_name')), findsNothing);
+    await tester.tap(find.byKey(const Key('login_toggle_mode')));
+    await tester.pump();
+    expect(find.byKey(const Key('login_name')), findsOneWidget);
+
+    viewModel
+      ..onNameChanged('Juliana')
+      ..onEmailChanged('juliana@findrive.dev')
+      ..onPasswordChanged('123456');
+    await tester.tap(find.byKey(const Key('login_submit')));
+    await tester.pump();
+
+    expect(server.registerCalls, 1);
+    expect(server.calls, 0);
+    expect(coordinator.homeNavigations, 1);
+  });
+
+  testWidgets('shows the server error and stays on login', (tester) async {
+    final server = _FakeServerLogin()
+      ..error = const ApiException(
+        statusCode: 400,
+        message: 'E-mail ou senha incorretos.',
+      );
+    final coordinator = _FakeLoginCoordinator();
+    final viewModel = LoginViewModel(
+      serverLogin: server,
+      coordinator: coordinator,
+    );
+    await tester.pumpWidget(_app(LoginView(viewModel: viewModel)));
+
+    viewModel
+      ..onEmailChanged('carlos@findrive.dev')
+      ..onPasswordChanged('errada');
+    await tester.tap(find.byKey(const Key('login_submit')));
+    await tester.pump();
+
+    expect(find.text('E-mail ou senha incorretos.'), findsOneWidget);
+    expect(coordinator.homeNavigations, 0);
   });
 }
