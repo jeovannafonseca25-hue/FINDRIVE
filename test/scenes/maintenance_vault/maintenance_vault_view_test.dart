@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:findrive/core/models/maintenance_model.dart';
 import 'package:findrive/scenes/maintenance_vault/maintenance_vault_coordinator.dart';
 import 'package:findrive/scenes/maintenance_vault/maintenance_vault_factory.dart';
@@ -37,11 +37,17 @@ class _FakeVaultCoordinator implements MaintenanceVaultCoordinator {
 Widget _app(Widget home) => MaterialApp(theme: AppTheme.dark(), home: home);
 
 void main() {
-  testWidgets('MaintenanceVaultFactory.make builds MaintenanceVaultView', (tester) async {
-    await tester.pumpWidget(_app(MaintenanceVaultFactory.make(
-      server: _FakeServerVault(),
-      coordinator: _FakeVaultCoordinator(),
-    )));
+  testWidgets('MaintenanceVaultFactory.make builds MaintenanceVaultView', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        MaintenanceVaultFactory.make(
+          server: _FakeServerVault(),
+          coordinator: _FakeVaultCoordinator(),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(MaintenanceVaultView), findsOneWidget);

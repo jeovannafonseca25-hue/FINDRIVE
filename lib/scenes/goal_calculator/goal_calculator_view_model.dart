@@ -9,8 +9,8 @@ class GoalCalculatorViewModel extends ChangeNotifier {
   GoalCalculatorViewModel({
     required ServerGoalCalculator server,
     required GoalCalculatorCoordinator coordinator,
-  })  : _server = server,
-        _coordinator = coordinator {
+  }) : _server = server,
+       _coordinator = coordinator {
     _load();
   }
 
@@ -39,14 +39,14 @@ class GoalCalculatorViewModel extends ChangeNotifier {
   }
 
   GoalModel get computedGoal => GoalModel(
-        targetMonthlyNetIncome: _netIncomeTarget,
-        householdFixedCosts: _householdCosts,
-        vehicleFixedCosts: _vehicleCosts,
-        workingDaysPerMonth: workingDaysPerMonth,
-        maintenanceRetentionRate: _retentionRate,
-        fuelExpenseRate: _fuelRate,
-        daysOffWeeklyCount: _daysOffPerWeek,
-      );
+    targetMonthlyNetIncome: _netIncomeTarget,
+    householdFixedCosts: _householdCosts,
+    vehicleFixedCosts: _vehicleCosts,
+    workingDaysPerMonth: workingDaysPerMonth,
+    maintenanceRetentionRate: _retentionRate,
+    fuelExpenseRate: _fuelRate,
+    daysOffWeeklyCount: _daysOffPerWeek,
+  );
 
   Future<void> _load() async {
     final settings = await _server.fetchCurrentSettings();

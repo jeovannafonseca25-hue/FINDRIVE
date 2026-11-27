@@ -9,8 +9,8 @@ class MaintenanceVaultViewModel extends ChangeNotifier {
   MaintenanceVaultViewModel({
     required ServerMaintenanceVault server,
     required MaintenanceVaultCoordinator coordinator,
-  })  : _server = server,
-        _coordinator = coordinator {
+  }) : _server = server,
+       _coordinator = coordinator {
     load();
   }
 

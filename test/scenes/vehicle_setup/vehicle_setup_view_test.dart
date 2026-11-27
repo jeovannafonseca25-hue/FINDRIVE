@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:findrive/core/models/vehicle_model.dart';
 import 'package:findrive/scenes/vehicle_setup/server_vehicle_setup.dart';
 import 'package:findrive/scenes/vehicle_setup/vehicle_setup_coordinator.dart';
@@ -38,14 +38,15 @@ class _FakeVehicleCoordinator implements VehicleSetupCoordinator {
 Widget _app(Widget home) => MaterialApp(theme: AppTheme.dark(), home: home);
 
 void main() {
-  testWidgets('VehicleSetupFactory.make builds VehicleSetupView', (tester) async {
+  testWidgets('VehicleSetupFactory.make builds VehicleSetupView', (
+    tester,
+  ) async {
     final server = _FakeServerVehicleSetup();
     final coordinator = _FakeVehicleCoordinator();
 
-    await tester.pumpWidget(_app(VehicleSetupFactory.make(
-      server: server,
-      coordinator: coordinator,
-    )));
+    await tester.pumpWidget(
+      _app(VehicleSetupFactory.make(server: server, coordinator: coordinator)),
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(VehicleSetupView), findsOneWidget);

@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:flutter/material.dart';
 
 import 'goal_calculator_view_model.dart';
@@ -20,7 +20,9 @@ class GoalCalculatorView extends StatelessWidget {
         if (viewModel.isLoading) {
           return const AppScaffold(
             title: 'Meta Reversa',
-            body: Center(child: StateView.loading(message: 'Carregando parâmetros...')),
+            body: Center(
+              child: StateView.loading(message: 'Carregando parâmetros...'),
+            ),
           );
         }
 
@@ -162,19 +164,25 @@ class GoalCalculatorView extends StatelessWidget {
                               onTap: () => viewModel.updateDaysOff(days),
                               borderRadius: AppRadius.mdAll,
                               child: Container(
-                                padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: AppSpacing.sm,
+                                ),
                                 decoration: BoxDecoration(
                                   color: selected
                                       ? colorScheme.primary
                                       : colorScheme.surfaceContainerHighest,
                                   borderRadius: AppRadius.mdAll,
                                   border: Border.all(
-                                    color: selected ? colorScheme.primary : colorScheme.outline,
+                                    color: selected
+                                        ? colorScheme.primary
+                                        : colorScheme.outline,
                                   ),
                                 ),
                                 alignment: Alignment.center,
                                 child: Text(
-                                  days == 0 ? 'Sem folga' : '$days folga${days > 1 ? "s" : ""}',
+                                  days == 0
+                                      ? 'Sem folga'
+                                      : '$days folga${days > 1 ? "s" : ""}',
                                   style: AppTypography.labelSmall.copyWith(
                                     fontWeight: FontWeight.w700,
                                     color: selected
@@ -203,7 +211,8 @@ class GoalCalculatorView extends StatelessWidget {
                 prefixIcon: Icons.savings_outlined,
                 onChanged: (val) {
                   final parsed = double.tryParse(val);
-                  if (parsed != null && parsed > 0) viewModel.updateNetIncome(parsed);
+                  if (parsed != null && parsed > 0)
+                    viewModel.updateNetIncome(parsed);
                 },
               ),
               const Gap.md(),
@@ -215,7 +224,8 @@ class GoalCalculatorView extends StatelessWidget {
                 prefixIcon: Icons.home_outlined,
                 onChanged: (val) {
                   final parsed = double.tryParse(val);
-                  if (parsed != null && parsed >= 0) viewModel.updateHouseholdCosts(parsed);
+                  if (parsed != null && parsed >= 0)
+                    viewModel.updateHouseholdCosts(parsed);
                 },
               ),
               const Gap.md(),
@@ -227,7 +237,8 @@ class GoalCalculatorView extends StatelessWidget {
                 prefixIcon: Icons.directions_car_outlined,
                 onChanged: (val) {
                   final parsed = double.tryParse(val);
-                  if (parsed != null && parsed >= 0) viewModel.updateVehicleCosts(parsed);
+                  if (parsed != null && parsed >= 0)
+                    viewModel.updateVehicleCosts(parsed);
                 },
               ),
               const Gap.lg(),
@@ -268,7 +279,8 @@ class GoalCalculatorView extends StatelessWidget {
                       max: 16,
                       divisions: 10,
                       activeColor: semantics.vault,
-                      onChanged: (val) => viewModel.updateRetentionRate(val / 100),
+                      onChanged: (val) =>
+                          viewModel.updateRetentionRate(val / 100),
                     ),
                   ],
                 ),

@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:flutter/material.dart';
 
 import 'vehicle_setup_view_model.dart';
@@ -19,7 +19,9 @@ class VehicleSetupView extends StatelessWidget {
         if (viewModel.isLoading) {
           return const AppScaffold(
             title: 'Perfil do Veículo',
-            body: Center(child: StateView.loading(message: 'Carregando veículo...')),
+            body: Center(
+              child: StateView.loading(message: 'Carregando veículo...'),
+            ),
           );
         }
 
@@ -38,14 +40,18 @@ class VehicleSetupView extends StatelessWidget {
                       onTap: () => viewModel.setRegime(VehicleRegime.rented),
                       borderRadius: AppRadius.mdAll,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppSpacing.md,
+                        ),
                         decoration: BoxDecoration(
                           color: isRented
                               ? colorScheme.primary
                               : colorScheme.surfaceContainerHighest,
                           borderRadius: AppRadius.mdAll,
                           border: Border.all(
-                            color: isRented ? colorScheme.primary : colorScheme.outline,
+                            color: isRented
+                                ? colorScheme.primary
+                                : colorScheme.outline,
                           ),
                         ),
                         alignment: Alignment.center,
@@ -53,7 +59,9 @@ class VehicleSetupView extends StatelessWidget {
                           'Carro Alugado',
                           style: AppTypography.titleSmall.copyWith(
                             fontWeight: FontWeight.w700,
-                            color: isRented ? colorScheme.onPrimary : colorScheme.onSurface,
+                            color: isRented
+                                ? colorScheme.onPrimary
+                                : colorScheme.onSurface,
                           ),
                         ),
                       ),
@@ -65,14 +73,18 @@ class VehicleSetupView extends StatelessWidget {
                       onTap: () => viewModel.setRegime(VehicleRegime.owned),
                       borderRadius: AppRadius.mdAll,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppSpacing.md,
+                        ),
                         decoration: BoxDecoration(
                           color: !isRented
                               ? colorScheme.primary
                               : colorScheme.surfaceContainerHighest,
                           borderRadius: AppRadius.mdAll,
                           border: Border.all(
-                            color: !isRented ? colorScheme.primary : colorScheme.outline,
+                            color: !isRented
+                                ? colorScheme.primary
+                                : colorScheme.outline,
                           ),
                         ),
                         alignment: Alignment.center,
@@ -80,7 +92,9 @@ class VehicleSetupView extends StatelessWidget {
                           'Carro Próprio',
                           style: AppTypography.titleSmall.copyWith(
                             fontWeight: FontWeight.w700,
-                            color: !isRented ? colorScheme.onPrimary : colorScheme.onSurface,
+                            color: !isRented
+                                ? colorScheme.onPrimary
+                                : colorScheme.onSurface,
                           ),
                         ),
                       ),
@@ -165,14 +179,17 @@ class VehicleSetupView extends StatelessWidget {
               ),
               const Gap.md(),
               AppTextField(
-                label: isRented ? 'Valor do Aluguel Semanal (R\$)' : 'Custo Fixo Mensal (Parcela + IPVA + Seguro)',
+                label: isRented
+                    ? 'Valor do Aluguel Semanal (R\$)'
+                    : 'Custo Fixo Mensal (Parcela + IPVA + Seguro)',
                 hint: isRented ? 'ex: 680,00' : 'ex: 1180,00',
                 initialValue: viewModel.periodicCost.toStringAsFixed(0),
                 keyboardType: TextInputType.number,
                 prefixIcon: Icons.payments_outlined,
                 onChanged: (val) {
                   final parsed = double.tryParse(val);
-                  if (parsed != null && parsed > 0) viewModel.updatePeriodicCost(parsed);
+                  if (parsed != null && parsed > 0)
+                    viewModel.updatePeriodicCost(parsed);
                 },
               ),
               const Gap.md(),

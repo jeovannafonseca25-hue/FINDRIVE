@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:flutter/material.dart';
 
 import 'smart_shift_view_model.dart';
@@ -20,7 +20,11 @@ class SmartShiftView extends StatelessWidget {
         if (viewModel.isLoading) {
           return const AppScaffold(
             title: 'Smart Shift',
-            body: Center(child: StateView.loading(message: 'Mapeando horários de alta demanda...')),
+            body: Center(
+              child: StateView.loading(
+                message: 'Mapeando horários de alta demanda...',
+              ),
+            ),
           );
         }
 
@@ -36,7 +40,8 @@ class SmartShiftView extends StatelessWidget {
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: SmartShiftViewModel.daysOfWeek.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
+                  separatorBuilder: (_, _) =>
+                      const SizedBox(width: AppSpacing.xs),
                   itemBuilder: (context, index) {
                     final day = SmartShiftViewModel.daysOfWeek[index];
                     final isSelected = day == viewModel.selectedDay;
@@ -46,14 +51,18 @@ class SmartShiftView extends StatelessWidget {
                       onTap: () => viewModel.selectDay(day),
                       borderRadius: AppRadius.pillAll,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md,
+                        ),
                         decoration: BoxDecoration(
                           color: isSelected
                               ? colorScheme.primary
                               : colorScheme.surfaceContainerHighest,
                           borderRadius: AppRadius.pillAll,
                           border: Border.all(
-                            color: isSelected ? colorScheme.primary : colorScheme.outline,
+                            color: isSelected
+                                ? colorScheme.primary
+                                : colorScheme.outline,
                           ),
                         ),
                         alignment: Alignment.center,
@@ -61,7 +70,9 @@ class SmartShiftView extends StatelessWidget {
                           shortDay,
                           style: AppTypography.labelSmall.copyWith(
                             fontWeight: FontWeight.w700,
-                            color: isSelected ? colorScheme.onPrimary : colorScheme.onSurface,
+                            color: isSelected
+                                ? colorScheme.onPrimary
+                                : colorScheme.onSurface,
                           ),
                         ),
                       ),

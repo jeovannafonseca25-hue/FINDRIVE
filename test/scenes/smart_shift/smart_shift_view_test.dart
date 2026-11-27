@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:findrive/scenes/smart_shift/server_smart_shift.dart';
 import 'package:findrive/scenes/smart_shift/smart_shift_coordinator.dart';
 import 'package:findrive/scenes/smart_shift/smart_shift_factory.dart';
@@ -36,10 +36,14 @@ Widget _app(Widget home) => MaterialApp(theme: AppTheme.dark(), home: home);
 
 void main() {
   testWidgets('SmartShiftFactory.make builds SmartShiftView', (tester) async {
-    await tester.pumpWidget(_app(SmartShiftFactory.make(
-      server: _FakeServerSmartShift(),
-      coordinator: _FakeSmartShiftCoordinator(),
-    )));
+    await tester.pumpWidget(
+      _app(
+        SmartShiftFactory.make(
+          server: _FakeServerSmartShift(),
+          coordinator: _FakeSmartShiftCoordinator(),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(SmartShiftView), findsOneWidget);

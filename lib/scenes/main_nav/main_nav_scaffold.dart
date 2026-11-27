@@ -43,9 +43,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> {
       onOpenVehicleSetup: (_) => _onSelectTab(4),
       onOpenOverlay: (context) {
         Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => OverlayPreviewFactory.make(),
-          ),
+          MaterialPageRoute<void>(builder: (_) => OverlayPreviewFactory.make()),
         );
       },
     );
@@ -59,10 +57,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> {
     ];
 
     return Scaffold(
-      body: IndexedStack(
-        index: _currentIndex,
-        children: pages,
-      ),
+      body: IndexedStack(index: _currentIndex, children: pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,
         onDestinationSelected: _onSelectTab,
@@ -90,7 +85,10 @@ class _MainNavScaffoldState extends State<MainNavScaffold> {
           ),
           NavigationDestination(
             icon: const Icon(Icons.directions_car_outlined),
-            selectedIcon: Icon(Icons.directions_car, color: colorScheme.onPrimary),
+            selectedIcon: Icon(
+              Icons.directions_car,
+              color: colorScheme.onPrimary,
+            ),
             label: 'Veículo',
           ),
         ],

@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/models/vehicle_model.dart';
@@ -10,8 +10,8 @@ class VehicleSetupViewModel extends ChangeNotifier {
   VehicleSetupViewModel({
     required ServerVehicleSetup server,
     required VehicleSetupCoordinator coordinator,
-  })  : _server = server,
-        _coordinator = coordinator {
+  }) : _server = server,
+       _coordinator = coordinator {
     _load();
   }
 

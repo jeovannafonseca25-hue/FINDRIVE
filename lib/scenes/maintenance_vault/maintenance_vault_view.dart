@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:flutter/material.dart';
 
 import 'maintenance_vault_view_model.dart';
@@ -20,7 +20,11 @@ class MaintenanceVaultView extends StatelessWidget {
         if (viewModel.isLoading) {
           return const AppScaffold(
             title: 'Fundo Preventivo',
-            body: Center(child: StateView.loading(message: 'Calculando desgaste e saldo...')),
+            body: Center(
+              child: StateView.loading(
+                message: 'Calculando desgaste e saldo...',
+              ),
+            ),
           );
         }
 
@@ -163,7 +167,9 @@ class MaintenanceVaultView extends StatelessWidget {
                         color: colorScheme.surface,
                         borderRadius: AppRadius.mdAll,
                         border: Border.all(
-                          color: item.isWarning ? semantics.warning : colorScheme.outline,
+                          color: item.isWarning
+                              ? semantics.warning
+                              : colorScheme.outline,
                           width: item.isWarning ? 1.4 : 1.0,
                         ),
                       ),
@@ -180,7 +186,9 @@ class MaintenanceVaultView extends StatelessWidget {
                                     item.isWarning
                                         ? Icons.warning_amber_rounded
                                         : Icons.check_circle_outline_rounded,
-                                    color: item.isWarning ? semantics.warning : semantics.income,
+                                    color: item.isWarning
+                                        ? semantics.warning
+                                        : semantics.income,
                                     size: 18,
                                   ),
                                   const Gap.sm(),
@@ -206,8 +214,12 @@ class MaintenanceVaultView extends StatelessWidget {
                                 ? 'Atenção: Troca necessária nos próximos ${item.remainingKm} km!'
                                 : 'Em bom estado. Próxima intervenção em ~${item.remainingKm} km.',
                             style: AppTypography.bodySmall.copyWith(
-                              color: item.isWarning ? semantics.warning : colorScheme.onSurfaceVariant,
-                              fontWeight: item.isWarning ? FontWeight.w700 : FontWeight.w400,
+                              color: item.isWarning
+                                  ? semantics.warning
+                                  : colorScheme.onSurfaceVariant,
+                              fontWeight: item.isWarning
+                                  ? FontWeight.w700
+                                  : FontWeight.w400,
                             ),
                           ),
                         ],
