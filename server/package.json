@@ -1,0 +1,16 @@
+{
+  "name": "findrive-mock-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FINDRIVE mock REST API (json-server + json-server-auth)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "reset": "node server.js --reset"
+  },
+  "dependencies": {
+    "json-server": "0.17.4",
+    "json-server-auth": "2.1.0"
+  }
+}
