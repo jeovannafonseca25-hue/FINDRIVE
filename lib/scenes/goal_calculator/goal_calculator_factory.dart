@@ -1,3 +1,5 @@
+import '../../core/di/app_dependencies.dart';
+
 import 'package:flutter/widgets.dart';
 
 import 'goal_calculator_coordinator.dart';
@@ -11,7 +13,8 @@ abstract final class GoalCalculatorFactory {
     GoalCalculatorCoordinator? coordinator,
     ServerGoalCalculator? server,
   }) {
-    final serverGoal = server ?? const DefaultServerGoalCalculator();
+    final serverGoal =
+        server ?? RemoteServerGoalCalculator(AppDependencies.instance);
     final goalCoordinator = coordinator ?? DefaultGoalCalculatorCoordinator();
     final viewModel = GoalCalculatorViewModel(
       server: serverGoal,

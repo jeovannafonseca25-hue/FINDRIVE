@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:findrive/core/models/goal_model.dart';
 import 'package:findrive/core/models/maintenance_model.dart';
 import 'package:findrive/core/models/shift_model.dart';
@@ -88,6 +88,14 @@ class _FakeServerHome implements ServerHome {
       ridesCompleted: 3,
     );
   }
+
+  int savedShifts = 0;
+
+  @override
+  Future<ShiftModel> updateShift(ShiftModel shift) async {
+    savedShifts++;
+    return shift;
+  }
 }
 
 class _FakeHomeCoordinator implements HomeCoordinator {
@@ -110,11 +118,17 @@ class _FakeHomeCoordinator implements HomeCoordinator {
 Widget _app(Widget home) => MaterialApp(theme: AppTheme.dark(), home: home);
 
 void main() {
-  testWidgets('HomeFactory.make builds HomeView and loads data', (tester) async {
-    await tester.pumpWidget(_app(HomeFactory.make(
-      server: _FakeServerHome(),
-      coordinator: _FakeHomeCoordinator(),
-    )));
+  testWidgets('HomeFactory.make builds HomeView and loads data', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        HomeFactory.make(
+          server: _FakeServerHome(),
+          coordinator: _FakeHomeCoordinator(),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(HomeView), findsOneWidget);

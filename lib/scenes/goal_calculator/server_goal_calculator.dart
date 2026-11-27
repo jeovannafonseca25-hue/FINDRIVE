@@ -1,4 +1,6 @@
+import '../../core/di/app_dependencies.dart';
 import '../../core/models/goal_model.dart';
+import '../../core/network/api_client.dart';
 
 abstract interface class ServerGoalCalculator {
   Future<GoalModel> fetchCurrentSettings();
@@ -24,5 +26,29 @@ class DefaultServerGoalCalculator implements ServerGoalCalculator {
   @override
   Future<void> saveSettings(GoalModel settings) async {
     await Future<void>.delayed(const Duration(milliseconds: 300));
+  }
+}
+
+/// Goal settings stored in the json-server `goals` collection.
+class RemoteServerGoalCalculator implements ServerGoalCalculator {
+  RemoteServerGoalCalculator(this._deps);
+
+  final AppDependencies _deps;
+  int? _recordId;
+
+  @override
+  Future<GoalModel> fetchCurrentSettings() async {
+    final json = ApiClient.first(
+      await _deps.apiClient.get('/goals', query: {'userId': '${_deps.userId}'}),
+      'Meta',
+    );
+    _recordId = (json['id'] as num).toInt();
+    return GoalModel.fromJson(json);
+  }
+
+  @override
+  Future<void> saveSettings(GoalModel settings) async {
+    if (_recordId == null) await fetchCurrentSettings();
+    await _deps.apiClient.patch('/goals/$_recordId', settings.toJson());
   }
 }

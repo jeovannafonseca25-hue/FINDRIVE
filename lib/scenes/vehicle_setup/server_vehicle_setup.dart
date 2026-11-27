@@ -1,5 +1,8 @@
+import '../../core/di/app_dependencies.dart';
 import '../../core/models/vehicle_model.dart';
-import 'package:carteira_design_system/carteira_design_system.dart';
+import '../../core/network/api_client.dart';
+
+import 'package:findrive_design_system/findrive_design_system.dart';
 
 abstract interface class ServerVehicleSetup {
   Future<VehicleModel> fetchVehicle();
@@ -29,5 +32,34 @@ class DefaultServerVehicleSetup implements ServerVehicleSetup {
   @override
   Future<void> saveVehicle(VehicleModel vehicle) async {
     await Future<void>.delayed(const Duration(milliseconds: 300));
+  }
+}
+
+/// Vehicle profile stored in the json-server `vehicles` collection.
+class RemoteServerVehicleSetup implements ServerVehicleSetup {
+  RemoteServerVehicleSetup(this._deps);
+
+  final AppDependencies _deps;
+  String? _recordId;
+
+  @override
+  Future<VehicleModel> fetchVehicle() async {
+    final vehicle = VehicleModel.fromJson(
+      ApiClient.first(
+        await _deps.apiClient.get(
+          '/vehicles',
+          query: {'userId': '${_deps.userId}'},
+        ),
+        'Veículo',
+      ),
+    );
+    _recordId = vehicle.id;
+    return vehicle;
+  }
+
+  @override
+  Future<void> saveVehicle(VehicleModel vehicle) async {
+    if (_recordId == null) await fetchVehicle();
+    await _deps.apiClient.patch('/vehicles/$_recordId', vehicle.toJson());
   }
 }

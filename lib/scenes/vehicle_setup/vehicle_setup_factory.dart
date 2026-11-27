@@ -1,3 +1,5 @@
+import '../../core/di/app_dependencies.dart';
+
 import 'package:flutter/widgets.dart';
 
 import 'server_vehicle_setup.dart';
@@ -11,7 +13,8 @@ abstract final class VehicleSetupFactory {
     VehicleSetupCoordinator? coordinator,
     ServerVehicleSetup? server,
   }) {
-    final serverVehicle = server ?? const DefaultServerVehicleSetup();
+    final serverVehicle =
+        server ?? RemoteServerVehicleSetup(AppDependencies.instance);
     final vehicleCoordinator = coordinator ?? DefaultVehicleSetupCoordinator();
     final viewModel = VehicleSetupViewModel(
       server: serverVehicle,

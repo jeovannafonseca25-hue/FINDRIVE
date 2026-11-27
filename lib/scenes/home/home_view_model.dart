@@ -5,6 +5,7 @@ import '../../core/models/maintenance_model.dart';
 import '../../core/models/shift_model.dart';
 import '../../core/models/smart_alert_model.dart';
 import '../../core/models/vehicle_model.dart';
+import '../../core/network/api_exception.dart';
 import 'home_coordinator.dart';
 import 'server_home.dart';
 
@@ -13,8 +14,8 @@ class HomeViewModel extends ChangeNotifier {
   HomeViewModel({
     required ServerHome serverHome,
     required HomeCoordinator coordinator,
-  })  : _serverHome = serverHome,
-        _coordinator = coordinator {
+  }) : _serverHome = serverHome,
+       _coordinator = coordinator {
     loadData();
   }
 
@@ -30,7 +31,10 @@ class HomeViewModel extends ChangeNotifier {
   MaintenanceModel? _maintenance;
   List<SmartAlertModel> _alerts = const [];
 
+  String? _errorMessage;
+
   bool get isLoading => _isLoading;
+  String? get errorMessage => _errorMessage;
   bool get isOverlayActive => _isOverlayActive;
 
   GoalModel? get goal => _goal;
@@ -63,6 +67,9 @@ class HomeViewModel extends ChangeNotifier {
       _vehicle = results[2] as VehicleModel;
       _maintenance = results[3] as MaintenanceModel;
       _alerts = results[4] as List<SmartAlertModel>;
+      _errorMessage = null;
+    } on ApiException catch (e) {
+      _errorMessage = e.message;
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -72,11 +79,16 @@ class HomeViewModel extends ChangeNotifier {
   Future<void> toggleShift() async {
     if (_shift == null) return;
     final newStatus = !_shift!.isOnline;
-    _shift = await _serverHome.toggleShiftStatus(newStatus);
+    try {
+      _shift = await _serverHome.toggleShiftStatus(newStatus);
+    } on ApiException catch (e) {
+      _errorMessage = e.message;
+    }
     notifyListeners();
   }
 
-  void addSimulatedRide(double amount) {
+  /// Adds a ride to the shift right away and saves it on the server.
+  Future<void> addSimulatedRide(double amount) async {
     if (_shift == null) return;
     _shift = _shift!.copyWith(
       grossEarned: _shift!.grossEarned + amount,
@@ -84,6 +96,12 @@ class HomeViewModel extends ChangeNotifier {
       ridesCompleted: _shift!.ridesCompleted + 1,
       onlineDurationSeconds: _shift!.onlineDurationSeconds + 1200,
     );
+    notifyListeners();
+    try {
+      _shift = await _serverHome.updateShift(_shift!);
+    } on ApiException catch (e) {
+      _errorMessage = e.message;
+    }
     notifyListeners();
   }
 
