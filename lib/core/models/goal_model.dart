@@ -11,6 +11,30 @@ class GoalModel {
     this.ridesAverageTicket = 28.50,
   });
 
+  factory GoalModel.fromJson(Map<String, dynamic> json) => GoalModel(
+    targetMonthlyNetIncome: (json['targetMonthlyNetIncome'] as num).toDouble(),
+    householdFixedCosts: (json['householdFixedCosts'] as num).toDouble(),
+    vehicleFixedCosts: (json['vehicleFixedCosts'] as num).toDouble(),
+    workingDaysPerMonth: (json['workingDaysPerMonth'] as num).toInt(),
+    maintenanceRetentionRate: (json['maintenanceRetentionRate'] as num)
+        .toDouble(),
+    fuelExpenseRate: (json['fuelExpenseRate'] as num).toDouble(),
+    daysOffWeeklyCount: (json['daysOffWeeklyCount'] as num?)?.toInt() ?? 2,
+    ridesAverageTicket:
+        (json['ridesAverageTicket'] as num?)?.toDouble() ?? 28.50,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'targetMonthlyNetIncome': targetMonthlyNetIncome,
+    'householdFixedCosts': householdFixedCosts,
+    'vehicleFixedCosts': vehicleFixedCosts,
+    'workingDaysPerMonth': workingDaysPerMonth,
+    'maintenanceRetentionRate': maintenanceRetentionRate,
+    'fuelExpenseRate': fuelExpenseRate,
+    'daysOffWeeklyCount': daysOffWeeklyCount,
+    'ridesAverageTicket': ridesAverageTicket,
+  };
+
   /// Lucro Líquido almejado no mês (para guardar ou despesas livres).
   final double targetMonthlyNetIncome;
 
@@ -37,11 +61,13 @@ class GoalModel {
 
   double get totalMonthlyFixedCosts => householdFixedCosts + vehicleFixedCosts;
 
-  double get dailyFixedCost =>
-      workingDaysPerMonth > 0 ? totalMonthlyFixedCosts / workingDaysPerMonth : 0.0;
+  double get dailyFixedCost => workingDaysPerMonth > 0
+      ? totalMonthlyFixedCosts / workingDaysPerMonth
+      : 0.0;
 
-  double get dailyNetIncomeTarget =>
-      workingDaysPerMonth > 0 ? targetMonthlyNetIncome / workingDaysPerMonth : 0.0;
+  double get dailyNetIncomeTarget => workingDaysPerMonth > 0
+      ? targetMonthlyNetIncome / workingDaysPerMonth
+      : 0.0;
 
   double get dailyNetRequired => dailyFixedCost + dailyNetIncomeTarget;
 
@@ -55,7 +81,8 @@ class GoalModel {
   }
 
   /// Valor diário destinado à Carteira de Manutenção.
-  double get dailyMaintenanceAllocation => dailyGrossTarget * maintenanceRetentionRate;
+  double get dailyMaintenanceAllocation =>
+      dailyGrossTarget * maintenanceRetentionRate;
 
   /// Valor diário estimado para abastecimento.
   double get dailyFuelAllocation => dailyGrossTarget * fuelExpenseRate;

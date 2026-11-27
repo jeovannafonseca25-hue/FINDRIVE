@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 
 /// Modelo de domínio para o Veículo do motorista no FINDRIVE.
 class VehicleModel {
@@ -17,6 +17,39 @@ class VehicleModel {
     this.cpkEstimated = 0.16,
     this.fuelEfficiencyKmPerLiter = 11.5,
   });
+
+  factory VehicleModel.fromJson(Map<String, dynamic> json) => VehicleModel(
+    id: json['id'].toString(),
+    model: json['model'] as String,
+    plate: json['plate'] as String,
+    year: (json['year'] as num).toInt(),
+    regime: VehicleRegime.values.byName(json['regime'] as String),
+    currentOdometerKm: (json['currentOdometerKm'] as num).toInt(),
+    periodicCost: (json['periodicCost'] as num).toDouble(),
+    rentalCompany: json['rentalCompany'] as String?,
+    breakEvenRides: (json['breakEvenRides'] as num?)?.toInt() ?? 28,
+    breakEvenDay: (json['breakEvenDay'] as String?) ?? 'Quarta-feira',
+    depreciationPerKm: (json['depreciationPerKm'] as num?)?.toDouble() ?? 0.14,
+    cpkEstimated: (json['cpkEstimated'] as num?)?.toDouble() ?? 0.16,
+    fuelEfficiencyKmPerLiter:
+        (json['fuelEfficiencyKmPerLiter'] as num?)?.toDouble() ?? 11.5,
+  );
+
+  /// Body for json-server; `id` and `userId` are handled by the server layer.
+  Map<String, dynamic> toJson() => {
+    'model': model,
+    'plate': plate,
+    'year': year,
+    'regime': regime.name,
+    'currentOdometerKm': currentOdometerKm,
+    'periodicCost': periodicCost,
+    'rentalCompany': rentalCompany,
+    'breakEvenRides': breakEvenRides,
+    'breakEvenDay': breakEvenDay,
+    'depreciationPerKm': depreciationPerKm,
+    'cpkEstimated': cpkEstimated,
+    'fuelEfficiencyKmPerLiter': fuelEfficiencyKmPerLiter,
+  };
 
   final String id;
   final String model;

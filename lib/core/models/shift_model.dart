@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 
 /// Modelo de Turno de Trabalho e Monitoramento de Horas em Tempo Real.
 class ShiftModel {
@@ -13,6 +13,30 @@ class ShiftModel {
     required this.ridesCompleted,
     this.cpkRate = 0.16,
   });
+
+  factory ShiftModel.fromJson(Map<String, dynamic> json) => ShiftModel(
+    shiftId: json['id'].toString(),
+    isOnline: json['isOnline'] as bool,
+    startedAt: DateTime.parse(json['startedAt'] as String),
+    onlineDurationSeconds: (json['onlineDurationSeconds'] as num).toInt(),
+    grossEarned: (json['grossEarned'] as num).toDouble(),
+    fuelSpent: (json['fuelSpent'] as num).toDouble(),
+    kmDriven: (json['kmDriven'] as num).toInt(),
+    ridesCompleted: (json['ridesCompleted'] as num).toInt(),
+    cpkRate: (json['cpkRate'] as num?)?.toDouble() ?? 0.16,
+  );
+
+  /// Body for json-server; `id` and `userId` are handled by the server layer.
+  Map<String, dynamic> toJson() => {
+    'isOnline': isOnline,
+    'startedAt': startedAt.toUtc().toIso8601String(),
+    'onlineDurationSeconds': onlineDurationSeconds,
+    'grossEarned': grossEarned,
+    'fuelSpent': fuelSpent,
+    'kmDriven': kmDriven,
+    'ridesCompleted': ridesCompleted,
+    'cpkRate': cpkRate,
+  };
 
   final String shiftId;
   final bool isOnline;
