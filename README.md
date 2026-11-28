@@ -14,6 +14,9 @@ turnos inteligentes.
 O design system fica em um repositório próprio, reutilizável em outros
 projetos: [findrive-design-system](https://github.com/jeovannafonseca25-hue/findrive-design-system).
 
+UI/UX no Figma (tokens, componentes e as 6 telas):
+[FINDRIVE — UI/UX](https://www.figma.com/design/bsB96Qm9utthAQBjzQJXAl).
+
 ## Requisitos
 
 - Flutter 3.47.x (Dart 3.13) — confira com `flutter doctor`
