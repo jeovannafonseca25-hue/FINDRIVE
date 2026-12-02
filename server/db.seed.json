@@ -11,43 +11,49 @@
     {
       "id": 1,
       "userId": 1,
-      "model": "Chevrolet Onix 1.0 Flex",
+      "model": "Chevrolet Onix 1.0",
       "plate": "BRA2E19",
       "year": 2024,
       "regime": "rented",
       "currentOdometerKm": 48430,
-      "periodicCost": 680.0,
+      "periodicCost": 680,
       "rentalCompany": "Localiza Meoo",
       "breakEvenRides": 28,
       "breakEvenDay": "Quarta-feira",
       "depreciationPerKm": 0.14,
       "cpkEstimated": 0.16,
-      "fuelEfficiencyKmPerLiter": 11.5
+      "fuelEfficiencyKmPerLiter": 11.5,
+      "type": "combustion",
+      "category": "x"
     }
   ],
   "goals": [
     {
       "id": 1,
       "userId": 1,
-      "targetMonthlyNetIncome": 4500.0,
-      "householdFixedCosts": 2100.0,
-      "vehicleFixedCosts": 2720.0,
+      "targetMonthlyNetIncome": 4500,
+      "householdFixedCosts": 2100,
+      "vehicleFixedCosts": 2720,
       "workingDaysPerMonth": 22,
       "maintenanceRetentionRate": 0.1,
       "fuelExpenseRate": 0.24,
       "daysOffWeeklyCount": 2,
-      "ridesAverageTicket": 28.5
+      "ridesAverageTicket": 18,
+      "ridesPerHour": 2
     }
   ],
   "shifts": [
     {
+      "endedAt": null,
+      "breakStart": "12:30",
+      "breakMinutes": 60,
       "id": 1,
       "userId": 1,
       "isOnline": true,
       "startedAt": "2026-11-27T08:00:00.000Z",
       "onlineDurationSeconds": 19440,
-      "grossEarned": 315.0,
-      "fuelSpent": 75.0,
+      "grossEarned": 315,
+      "fuelSpent": 75,
       "kmDriven": 180,
       "ridesCompleted": 11,
       "cpkRate": 0.16
@@ -57,15 +63,40 @@
     {
       "id": 1,
       "userId": 1,
-      "vaultBalance": 1240.0,
-      "retentionPercent": 10.0,
+      "vaultBalance": 1240,
+      "retentionPercent": 10,
       "cpkAmount": 0.16,
       "items": [
-        { "name": "Troca de Óleo e Filtro (Sintético)", "remainingKm": 1570, "estimatedCost": 190.0, "isWarning": true },
-        { "name": "Pastilhas de Freio Dianteiras", "remainingKm": 11570, "estimatedCost": 220.0, "isWarning": false },
-        { "name": "Jogo de Pneus (4 unidades)", "remainingKm": 16570, "estimatedCost": 1200.0, "isWarning": false },
-        { "name": "Alinhamento e Balanceamento 3D", "remainingKm": 4200, "estimatedCost": 120.0, "isWarning": false },
-        { "name": "Correia Dentada / Tensores", "remainingKm": 28000, "estimatedCost": 550.0, "isWarning": false }
+        {
+          "name": "Troca de Óleo e Filtro (Sintético)",
+          "remainingKm": 1570,
+          "estimatedCost": 190,
+          "isWarning": true
+        },
+        {
+          "name": "Pastilhas de Freio Dianteiras",
+          "remainingKm": 11570,
+          "estimatedCost": 220,
+          "isWarning": false
+        },
+        {
+          "name": "Jogo de Pneus (4 unidades)",
+          "remainingKm": 16570,
+          "estimatedCost": 1200,
+          "isWarning": false
+        },
+        {
+          "name": "Alinhamento e Balanceamento 3D",
+          "remainingKm": 4200,
+          "estimatedCost": 120,
+          "isWarning": false
+        },
+        {
+          "name": "Correia Dentada / Tensores",
+          "remainingKm": 28000,
+          "estimatedCost": 550,
+          "isWarning": false
+        }
       ]
     }
   ],
@@ -75,9 +106,59 @@
       "userId": 1,
       "title": "Conta de Energia Vence Amanhã!",
       "message": "Sua conta de luz de R$ 180,00 vence amanhã. No seu ritmo atual, faltam apenas 2 corridas médias para cobrir.",
-      "billAmount": 180.0,
+      "billAmount": 180,
       "ridesEquivalent": 2,
       "priority": "high"
+    }
+  ],
+  "expenses": [
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "Aluguel da casa",
+      "amount": 1200,
+      "dueDay": 5,
+      "category": "home"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "name": "Energia elétrica",
+      "amount": 180,
+      "dueDay": 10,
+      "category": "home"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "name": "Água",
+      "amount": 90,
+      "dueDay": 12,
+      "category": "home"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "name": "Internet e celular",
+      "amount": 100,
+      "dueDay": 15,
+      "category": "home"
+    },
+    {
+      "id": 5,
+      "userId": 1,
+      "name": "Mercado básico",
+      "amount": 530,
+      "dueDay": 1,
+      "category": "home"
+    },
+    {
+      "id": 6,
+      "userId": 1,
+      "name": "Aluguel do carro (4 semanas)",
+      "amount": 2720,
+      "dueDay": 3,
+      "category": "vehicle"
     }
   ],
   "smartShifts": [
@@ -88,12 +169,48 @@
       "reason": "Alta concentração de saídas corporativas e eventos noturnos com tarifa dinâmica intensa nas plataformas.",
       "averageRatePerHour": 48.5,
       "blocks": [
-        { "timeRange": "06:00 - 09:00", "demandLevel": "Pico Manhã (Trabalho)", "score": 92, "expectedNetRate": 42.0, "isRecommended": false },
-        { "timeRange": "09:00 - 12:00", "demandLevel": "Baixa Demanda", "score": 45, "expectedNetRate": 24.0, "isRecommended": false },
-        { "timeRange": "12:00 - 14:00", "demandLevel": "Almoço Corporativo", "score": 72, "expectedNetRate": 34.5, "isRecommended": false },
-        { "timeRange": "14:00 - 17:00", "demandLevel": "Baixa Demanda", "score": 52, "expectedNetRate": 25.0, "isRecommended": false },
-        { "timeRange": "17:00 - 20:30", "demandLevel": "Super Pico (Volta e Lazer)", "score": 98, "expectedNetRate": 51.2, "isRecommended": true },
-        { "timeRange": "20:30 - 23:30", "demandLevel": "Pico Noturno", "score": 88, "expectedNetRate": 44.0, "isRecommended": false }
+        {
+          "timeRange": "06:00 - 09:00",
+          "demandLevel": "Pico Manhã (Trabalho)",
+          "score": 92,
+          "expectedNetRate": 42,
+          "isRecommended": false
+        },
+        {
+          "timeRange": "09:00 - 12:00",
+          "demandLevel": "Baixa Demanda",
+          "score": 45,
+          "expectedNetRate": 24,
+          "isRecommended": false
+        },
+        {
+          "timeRange": "12:00 - 14:00",
+          "demandLevel": "Almoço Corporativo",
+          "score": 72,
+          "expectedNetRate": 34.5,
+          "isRecommended": false
+        },
+        {
+          "timeRange": "14:00 - 17:00",
+          "demandLevel": "Baixa Demanda",
+          "score": 52,
+          "expectedNetRate": 25,
+          "isRecommended": false
+        },
+        {
+          "timeRange": "17:00 - 20:30",
+          "demandLevel": "Super Pico (Volta e Lazer)",
+          "score": 98,
+          "expectedNetRate": 51.2,
+          "isRecommended": true
+        },
+        {
+          "timeRange": "20:30 - 23:30",
+          "demandLevel": "Pico Noturno",
+          "score": 88,
+          "expectedNetRate": 44,
+          "isRecommended": false
+        }
       ]
     }
   ]
