@@ -38,17 +38,33 @@ npm start            # http://localhost:3000
 
 | Método | Rota | Para quê |
 |---|---|---|
-| POST | `/register` | Cria motorista (`name`, `email`, `password`) e já gera veículo, meta, carteira e turno padrão |
+| POST | `/register` | Cria motorista (`name`, `email`, `password`) e já gera veículo, meta, carteira, despesas e turno padrão |
 | POST | `/login` | Devolve `accessToken` (JWT) e `user` |
-| GET/PATCH | `/vehicles?userId=` | Perfil do veículo |
-| GET/PATCH | `/goals?userId=` | Parâmetros da meta reversa |
-| GET/POST/PATCH | `/shifts?userId=` | Turnos (iniciar, encerrar, registrar corrida) |
-| GET/PATCH | `/maintenance?userId=` | Carteira de manutenção |
-| GET | `/alerts?userId=` | Alertas inteligentes |
+| GET/PATCH | `/vehicles` | Perfil do veículo: tipo (`combustion`, `electric`, `motorcycle`), categoria (`moto`, `x`, `comfort`, `black`), modelo |
+| GET/PATCH | `/goals` | Meta reversa: lucro, folgas, ticket médio, corridas por hora |
+| GET/POST/PATCH/DELETE | `/shifts` | Turnos com início, fim, pausa de almoço (`breakStart`, `breakMinutes`), ganhos, km e corridas |
+| GET/POST/PATCH/DELETE | `/expenses` | Despesas fixas e dívidas (`name`, `amount`, `dueDay`, `category`: `home` ou `vehicle`) |
+| GET/PATCH | `/maintenance` | Carteira de manutenção (saldo, reserva, CPK) |
+| GET | `/alerts` | Alertas inteligentes |
 | GET | `/smartShifts?dayOfWeek=` | Mapa de calor (público) |
 
-Rotas de dados exigem `Authorization: Bearer <token>` e cada motorista só
-lê e altera os próprios registros.
+Rotas de dados exigem `Authorization: Bearer <token>`. As listas sempre
+devolvem só os registros do motorista do token (o `userId` da URL é
+ignorado), e cada um só altera os próprios dados. Um `db.json` antigo é
+atualizado sozinho ao iniciar o servidor, sem perder registros.
+
+## O que o app faz
+
+- **Veículo:** carro a combustão, carro elétrico ou moto, categoria (Moto,
+  X, Comfort, Black/Premium) e modelo da lista ou digitado. Isso muda o
+  ticket médio, as corridas por hora, o combustível/energia, o desgaste e a
+  reserva — e a meta é recalculada ao salvar.
+- **Meus Turnos:** todos os turnos editáveis à mão (dia, início, fim,
+  ganhos, corridas, km, combustível) com pausa de almoço em qualquer
+  horário, que não conta como hora online.
+- **Despesas fixas:** contas e dívidas da casa e do veículo com dia de
+  vencimento; os totais entram direto na meta diária.
+- Toda gravação mostra um aviso de "salvo" ou o motivo do erro.
 
 ## 2. Abrir no Android Studio
 
