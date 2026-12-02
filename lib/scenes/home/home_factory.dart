@@ -15,6 +15,7 @@ abstract final class HomeFactory {
     final viewModel = HomeViewModel(
       serverHome: serverHome,
       coordinator: homeCoordinator,
+      events: AppDependencies.instance.events,
     );
     return HomeView(viewModel: viewModel);
   }

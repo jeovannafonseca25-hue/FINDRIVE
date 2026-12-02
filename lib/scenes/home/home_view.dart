@@ -1,6 +1,7 @@
 import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:flutter/material.dart';
 
+import '../shared/scene_widgets.dart';
 import 'home_view_model.dart';
 
 class HomeView extends StatefulWidget {
@@ -159,9 +160,9 @@ class _HomeViewState extends State<HomeView> {
                   children: [
                     Expanded(
                       child: AppButton(
-                        label: isOnline ? 'Pausar Turno' : 'Iniciar Turno',
+                        label: isOnline ? 'Encerrar turno' : 'Iniciar turno',
                         icon: isOnline
-                            ? Icons.pause_rounded
+                            ? Icons.stop_rounded
                             : Icons.play_arrow_rounded,
                         onPressed: viewModel.toggleShift,
                       ),
@@ -169,12 +170,22 @@ class _HomeViewState extends State<HomeView> {
                     const Gap.sm(),
                     Expanded(
                       child: AppButton.secondary(
-                        label: '+ Corrida (R\$ 35)',
+                        key: const Key('home_add_ride'),
+                        label: '+ Corrida (${brl(viewModel.averageRideValue)})',
                         icon: Icons.add_circle_outline,
-                        onPressed: () => viewModel.addSimulatedRide(35.0),
+                        onPressed: viewModel.addSimulatedRide,
                       ),
                     ),
                   ],
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: AppButton.text(
+                    key: const Key('home_edit_shift'),
+                    label: 'Editar turno, horários e almoço',
+                    icon: Icons.edit_calendar_outlined,
+                    onPressed: () => viewModel.openShifts(context),
+                  ),
                 ),
                 const Gap.lg(),
 

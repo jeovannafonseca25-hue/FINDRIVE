@@ -195,12 +195,18 @@ class RemoteServerHome implements ServerHome {
       return ShiftModel.fromJson(Map<String, dynamic>.from(created as Map));
     }
     final current = await fetchActiveShift();
-    final elapsed = DateTime.now().difference(current.startedAt).inSeconds;
+    final now = DateTime.now();
+    final net = ShiftModel.netSeconds(
+      current.startedAt,
+      now,
+      current.breakMinutes,
+    );
     return updateShift(
       current.copyWith(
         isOnline: false,
-        onlineDurationSeconds: elapsed > current.onlineDurationSeconds
-            ? elapsed
+        endedAt: now,
+        onlineDurationSeconds: net > current.onlineDurationSeconds
+            ? net
             : current.onlineDurationSeconds,
       ),
     );

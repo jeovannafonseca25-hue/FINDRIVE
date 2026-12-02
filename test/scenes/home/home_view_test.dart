@@ -103,7 +103,7 @@ class _FakeHomeCoordinator implements HomeCoordinator {
   void navigateToGoalCalculator(BuildContext context) {}
 
   @override
-  void navigateToSmartShift(BuildContext context) {}
+  void navigateToShifts(BuildContext context) {}
 
   @override
   void navigateToMaintenanceVault(BuildContext context) {}
