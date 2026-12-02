@@ -1,6 +1,7 @@
 import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:flutter/material.dart';
 
+import '../shared/scene_widgets.dart';
 import 'goal_calculator_view_model.dart';
 
 class GoalCalculatorView extends StatelessWidget {
@@ -201,45 +202,110 @@ class GoalCalculatorView extends StatelessWidget {
               ),
               const Gap.lg(),
 
-              // Seção: Custos e Metas
-              const SectionHeader(title: 'Custos Fixos & Metas (Mensal)'),
+              const SectionHeader(title: 'Lucro que você quer no mês'),
               AppTextField(
-                label: 'Lucro Líquido Desejado (R\$ / mês)',
-                hint: 'ex: 4500,00',
+                key: ValueKey('net_income_${viewModel.formVersion}'),
+                label: 'Lucro líquido desejado (R\$ / mês)',
+                hint: 'ex: 4500',
                 initialValue: viewModel.netIncomeTarget.toStringAsFixed(0),
                 keyboardType: TextInputType.number,
                 prefixIcon: Icons.savings_outlined,
                 onChanged: (val) {
-                  final parsed = double.tryParse(val);
-                  if (parsed != null && parsed > 0)
+                  final parsed = double.tryParse(val.replaceAll(',', '.'));
+                  if (parsed != null && parsed >= 0) {
                     viewModel.updateNetIncome(parsed);
+                  }
                 },
               ),
-              const Gap.md(),
-              AppTextField(
-                label: 'Custos Fixos da Casa (Aluguel, Luz, Comida)',
-                hint: 'ex: 2100,00',
-                initialValue: viewModel.householdCosts.toStringAsFixed(0),
-                keyboardType: TextInputType.number,
-                prefixIcon: Icons.home_outlined,
-                onChanged: (val) {
-                  final parsed = double.tryParse(val);
-                  if (parsed != null && parsed >= 0)
-                    viewModel.updateHouseholdCosts(parsed);
-                },
+              const Gap.lg(),
+
+              SectionHeader(
+                title: 'Despesas fixas (mês)',
+                actionLabel: 'Gerenciar',
+                onAction: () => viewModel.openFixedExpenses(context),
               ),
-              const Gap.md(),
-              AppTextField(
-                label: 'Custos Fixos do Veículo (Aluguel ou Parcela+IPVA)',
-                hint: 'ex: 2720,00',
-                initialValue: viewModel.vehicleCosts.toStringAsFixed(0),
-                keyboardType: TextInputType.number,
-                prefixIcon: Icons.directions_car_outlined,
-                onChanged: (val) {
-                  final parsed = double.tryParse(val);
-                  if (parsed != null && parsed >= 0)
-                    viewModel.updateVehicleCosts(parsed);
-                },
+              Container(
+                decoration: BoxDecoration(
+                  color: colorScheme.surface,
+                  borderRadius: AppRadius.lgAll,
+                  border: Border.all(color: colorScheme.outline),
+                ),
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: InfoTile(
+                            label: 'Contas da casa',
+                            value: brl(viewModel.householdCosts),
+                          ),
+                        ),
+                        Expanded(
+                          child: InfoTile(
+                            label: 'Contas do veículo',
+                            value: brl(viewModel.vehicleCosts),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const Gap.md(),
+                    AppButton.secondary(
+                      key: const Key('goal_open_expenses'),
+                      label: 'Cadastrar dívidas e contas fixas',
+                      icon: Icons.receipt_long_outlined,
+                      onPressed: () => viewModel.openFixedExpenses(context),
+                    ),
+                  ],
+                ),
+              ),
+              const Gap.lg(),
+
+              const SectionHeader(title: 'Ritmo do seu veículo'),
+              Container(
+                decoration: BoxDecoration(
+                  color: colorScheme.surface,
+                  borderRadius: AppRadius.lgAll,
+                  border: Border.all(color: colorScheme.outline),
+                ),
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: InfoTile(
+                            label: 'Ticket médio',
+                            value: brl(viewModel.averageTicket),
+                          ),
+                        ),
+                        Expanded(
+                          child: InfoTile(
+                            label: 'Corridas/dia',
+                            value: '${goal.estimatedRidesPerDay}',
+                          ),
+                        ),
+                        Expanded(
+                          child: InfoTile(
+                            label: 'Horas/dia',
+                            value: goal.estimatedHoursNeededPerDay
+                                .toStringAsFixed(1),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const Gap.sm(),
+                    Text(
+                      'Vem do tipo e da categoria escolhidos em Veículo '
+                      '(moto, carro a combustão ou elétrico).',
+                      style: AppTypography.bodySmall.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const Gap.lg(),
 
@@ -288,8 +354,13 @@ class GoalCalculatorView extends StatelessWidget {
               const Gap.xl(),
 
               AppButton(
-                label: 'Salvar e Atualizar Metas',
-                onPressed: () => viewModel.save(context),
+                key: const Key('goal_save'),
+                label: 'Salvar meta',
+                isLoading: viewModel.isSaving,
+                onPressed: () async {
+                  final message = await viewModel.save();
+                  if (context.mounted) showSaveFeedback(context, message);
+                },
               ),
               const Gap.xl(),
             ],

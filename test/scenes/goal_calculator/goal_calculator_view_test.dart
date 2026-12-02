@@ -34,6 +34,12 @@ class _FakeGoalCoordinator implements GoalCalculatorCoordinator {
   void pop(BuildContext context) {
     popCalls++;
   }
+
+  int expensesOpened = 0;
+  @override
+  void openFixedExpenses(BuildContext context) {
+    expensesOpened++;
+  }
 }
 
 Widget _app(Widget home) => MaterialApp(theme: AppTheme.dark(), home: home);

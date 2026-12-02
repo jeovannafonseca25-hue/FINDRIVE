@@ -19,6 +19,7 @@ abstract final class GoalCalculatorFactory {
     final viewModel = GoalCalculatorViewModel(
       server: serverGoal,
       coordinator: goalCoordinator,
+      events: AppDependencies.instance.events,
     );
     return GoalCalculatorView(viewModel: viewModel);
   }
