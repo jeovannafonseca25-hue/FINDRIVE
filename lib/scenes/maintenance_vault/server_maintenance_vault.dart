@@ -7,6 +7,9 @@ import 'package:findrive_design_system/findrive_design_system.dart';
 abstract interface class ServerMaintenanceVault {
   Future<MaintenanceModel> fetchVault();
   Future<void> updateRetention(double percent);
+
+  /// Saves the new vault balance after a deposit.
+  Future<void> updateBalance(double balance);
 }
 
 class DefaultServerMaintenanceVault implements ServerMaintenanceVault {
@@ -57,6 +60,9 @@ class DefaultServerMaintenanceVault implements ServerMaintenanceVault {
   Future<void> updateRetention(double percent) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
   }
+
+  @override
+  Future<void> updateBalance(double balance) async {}
 }
 
 /// Maintenance vault stored in the json-server `maintenance` collection.
@@ -84,6 +90,14 @@ class RemoteServerMaintenanceVault implements ServerMaintenanceVault {
     if (_recordId == null) await fetchVault();
     await _deps.apiClient.patch('/maintenance/$_recordId', {
       'retentionPercent': percent,
+    });
+  }
+
+  @override
+  Future<void> updateBalance(double balance) async {
+    if (_recordId == null) await fetchVault();
+    await _deps.apiClient.patch('/maintenance/$_recordId', {
+      'vaultBalance': balance,
     });
   }
 }

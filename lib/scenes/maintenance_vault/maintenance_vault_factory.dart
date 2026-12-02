@@ -20,6 +20,7 @@ abstract final class MaintenanceVaultFactory {
     final viewModel = MaintenanceVaultViewModel(
       server: serverVault,
       coordinator: vaultCoordinator,
+      events: AppDependencies.instance.events,
     );
     return MaintenanceVaultView(viewModel: viewModel);
   }

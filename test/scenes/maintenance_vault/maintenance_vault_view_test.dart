@@ -27,6 +27,12 @@ class _FakeServerVault implements ServerMaintenanceVault {
 
   @override
   Future<void> updateRetention(double percent) async {}
+
+  double? savedBalance;
+  @override
+  Future<void> updateBalance(double balance) async {
+    savedBalance = balance;
+  }
 }
 
 class _FakeVaultCoordinator implements MaintenanceVaultCoordinator {

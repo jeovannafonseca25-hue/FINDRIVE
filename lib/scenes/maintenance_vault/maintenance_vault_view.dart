@@ -1,6 +1,7 @@
 import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:flutter/material.dart';
 
+import '../shared/scene_widgets.dart';
 import 'maintenance_vault_view_model.dart';
 
 class MaintenanceVaultView extends StatelessWidget {
@@ -229,9 +230,14 @@ class MaintenanceVaultView extends StatelessWidget {
               const Gap.lg(),
 
               AppButton(
-                label: 'Simular Depósito Diário (+ R\$ 38,00)',
+                key: const Key('vault_deposit'),
+                label: 'Guardar depósito do dia (+ R\$ 38,00)',
                 icon: Icons.add_moderator_rounded,
-                onPressed: () => viewModel.addSimulatedDeposit(38.0),
+                isLoading: viewModel.isSaving,
+                onPressed: () async {
+                  final message = await viewModel.deposit(38.0);
+                  if (context.mounted) showSaveFeedback(context, message);
+                },
               ),
               const Gap.xl(),
             ],
