@@ -19,6 +19,7 @@ abstract final class VehicleSetupFactory {
     final viewModel = VehicleSetupViewModel(
       server: serverVehicle,
       coordinator: vehicleCoordinator,
+      events: AppDependencies.instance.events,
     );
     return VehicleSetupView(viewModel: viewModel);
   }
