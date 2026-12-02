@@ -9,6 +9,7 @@ class GoalModel {
     required this.fuelExpenseRate,
     this.daysOffWeeklyCount = 2,
     this.ridesAverageTicket = 28.50,
+    this.ridesPerHour = 2.0,
   });
 
   factory GoalModel.fromJson(Map<String, dynamic> json) => GoalModel(
@@ -22,6 +23,7 @@ class GoalModel {
     daysOffWeeklyCount: (json['daysOffWeeklyCount'] as num?)?.toInt() ?? 2,
     ridesAverageTicket:
         (json['ridesAverageTicket'] as num?)?.toDouble() ?? 28.50,
+    ridesPerHour: (json['ridesPerHour'] as num?)?.toDouble() ?? 2.0,
   );
 
   Map<String, dynamic> toJson() => {
@@ -33,6 +35,7 @@ class GoalModel {
     'fuelExpenseRate': fuelExpenseRate,
     'daysOffWeeklyCount': daysOffWeeklyCount,
     'ridesAverageTicket': ridesAverageTicket,
+    'ridesPerHour': ridesPerHour,
   };
 
   /// Lucro Líquido almejado no mês (para guardar ou despesas livres).
@@ -56,8 +59,11 @@ class GoalModel {
   /// Número de dias de folga programados por semana (ex: 2 para Modo Folga Garantida).
   final int daysOffWeeklyCount;
 
-  /// Ticket médio líquido por corrida para estimativas.
+  /// Ticket médio bruto por corrida (muda com moto, carro, elétrico e categoria).
   final double ridesAverageTicket;
+
+  /// Corridas concluídas por hora online (moto faz mais corridas curtas).
+  final double ridesPerHour;
 
   double get totalMonthlyFixedCosts => householdFixedCosts + vehicleFixedCosts;
 
@@ -93,10 +99,14 @@ class GoalModel {
     return (dailyGrossTarget / ridesAverageTicket).ceil();
   }
 
-  /// Horas estimadas necessárias por dia assumindo ritmo médio de R$ 55/h bruto.
+  /// Faturamento bruto esperado por hora: ticket médio x corridas por hora.
+  double get estimatedGrossPerHour => ridesAverageTicket * ridesPerHour;
+
+  /// Horas estimadas necessárias por dia no ritmo do veículo/categoria.
   double get estimatedHoursNeededPerDay {
-    const estimatedGrossPerHour = 55.0;
-    return dailyGrossTarget / estimatedGrossPerHour;
+    final perHour = estimatedGrossPerHour;
+    if (perHour <= 0) return 0;
+    return dailyGrossTarget / perHour;
   }
 
   GoalModel copyWith({
@@ -108,6 +118,7 @@ class GoalModel {
     double? fuelExpenseRate,
     int? daysOffWeeklyCount,
     double? ridesAverageTicket,
+    double? ridesPerHour,
   }) {
     return GoalModel(
       targetMonthlyNetIncome:
@@ -120,6 +131,7 @@ class GoalModel {
       fuelExpenseRate: fuelExpenseRate ?? this.fuelExpenseRate,
       daysOffWeeklyCount: daysOffWeeklyCount ?? this.daysOffWeeklyCount,
       ridesAverageTicket: ridesAverageTicket ?? this.ridesAverageTicket,
+      ridesPerHour: ridesPerHour ?? this.ridesPerHour,
     );
   }
 }

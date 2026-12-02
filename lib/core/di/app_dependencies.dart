@@ -1,3 +1,4 @@
+import '../events/data_events.dart';
 import '../network/api_client.dart';
 import '../session/session_store.dart';
 
@@ -6,7 +7,14 @@ import '../session/session_store.dart';
 /// Created once in `main()`. Factories fall back to it when a test does not
 /// inject its own server.
 class AppDependencies {
-  AppDependencies({required this.sessionStore, required this.apiClient});
+  AppDependencies({
+    required this.sessionStore,
+    required this.apiClient,
+    DataEvents? events,
+  }) : events = events ?? DataEvents();
+
+  /// Fired after any save so other scenes reload their data.
+  final DataEvents events;
 
   factory AppDependencies.inMemory() {
     final store = InMemorySessionStore();
