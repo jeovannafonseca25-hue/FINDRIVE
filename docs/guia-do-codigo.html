@@ -1,0 +1,603 @@
+<title>Guia do Código FINDRIVE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: índice fixo à esquerda (vira barra no topo no celular), coluna de leitura de ~70ch à direita.
+   Cores herdadas do design system do app: amarelo 99 + preto Uber. */
+:root{
+  --bg:#F7F7F8; --surface:#FFFFFF; --sunk:#EEEEF0; --fg:#121212; --muted:#5E5E66; --line:#E2E2E8;
+  --accent:#FFC700; --accent-ink:#8A6A00; --on-accent:#000; --vault:#0D47A1; --ok:#007A31; --bad:#C62828;
+  --code-bg:#16161A; --code-fg:#ECECF1; --code-c:#8C8C99; --code-k:#FFC700; --code-s:#9BE29B;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F0F11; --surface:#18181C; --sunk:#222228; --fg:#EDEDF0; --muted:#A3A3AD; --line:#2C2C33;
+  --accent:#FFC700; --accent-ink:#FFC700; --on-accent:#000; --vault:#7FA8F0; --ok:#5CD08A; --bad:#FF7A7A;
+  --code-bg:#0A0A0C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F0F11; --surface:#18181C; --sunk:#222228; --fg:#EDEDF0; --muted:#A3A3AD; --line:#2C2C33;
+  --accent:#FFC700; --accent-ink:#FFC700; --on-accent:#000; --vault:#7FA8F0; --ok:#5CD08A; --bad:#FF7A7A;
+  --code-bg:#0A0A0C; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding-block:40px 80px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:14px}
+nav.toc .brand{font:700 20px var(--display);letter-spacing:.5px;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+nav.toc .brand i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:inline-block}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:s}
+nav.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted);text-decoration:none}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--sunk);color:var(--fg);outline:none}
+main{min-width:0}
+header.hero{margin-bottom:40px}
+.eyebrow{font:600 12px var(--body);text-transform:uppercase;letter-spacing:1.4px;color:var(--accent-ink)}
+h1{font:700 clamp(32px,5vw,48px)/1.1 var(--display);margin:8px 0 14px;text-wrap:balance}
+h2{font:700 28px/1.2 var(--display);margin:0 0 6px;text-wrap:balance}
+h3{font:700 19px/1.3 var(--display);margin:28px 0 8px}
+.lede{font-size:18px;color:var(--muted);max-width:62ch}
+section{padding-block:36px;border-top:1px solid var(--line);scroll-margin-top:16px}
+section > p, section > ul, section > ol{max-width:68ch}
+.sub{color:var(--muted);margin:0 0 18px}
+a{color:var(--accent-ink)}
+code{font:0.88em var(--mono);background:var(--sunk);padding:1px 6px;border-radius:5px}
+pre{background:var(--code-bg);color:var(--code-fg);font:13.5px/1.6 var(--mono);padding:16px 18px;border-radius:12px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font:inherit;color:inherit}
+pre .c{color:var(--code-c)} pre .k{color:var(--code-k)} pre .s{color:var(--code-s)}
+.file{font:600 12px var(--mono);color:var(--muted);margin:18px 0 -8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl{overflow-x:auto;margin:14px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--body);text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.role b{font:700 16px var(--display);display:block}
+.role .tag{font:600 11px var(--mono);color:var(--accent-ink)}
+.role p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.steps{list-style:none;padding:0;margin:18px 0;display:grid;gap:14px;counter-reset:st;max-width:none}
+.steps > li{counter-increment:st;position:relative;padding-left:46px}
+.steps > li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--accent);color:var(--on-accent);font:700 14px/30px var(--display);text-align:center}
+.steps > li > b{font-family:var(--display)}
+.note{border-left:3px solid var(--accent);background:var(--surface);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;max-width:68ch}
+.note.bug{border-color:var(--bad)}
+.note b{display:block;font-family:var(--display)}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.calc label{display:grid;gap:4px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.calc input,.calc select{font:15px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
+.calc input:focus-visible,.calc select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.out{display:grid;gap:8px;font-variant-numeric:tabular-nums}
+.out div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px;font-size:14px}
+.out div span:last-child{font-weight:700}
+.out .big{font:700 30px var(--display);border:none;color:var(--fg)}
+.out .big small{display:block;font:500 12px var(--body);color:var(--muted)}
+.tree{font:13.5px/1.7 var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;white-space:pre;margin:14px 0}
+.tree .d{color:var(--muted)}
+.qa{display:grid;gap:10px;margin:14px 0;max-width:72ch}
+.qa details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.qa summary{cursor:pointer;font-weight:600}
+.qa summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.qa details p{margin:8px 0 0;color:var(--muted)}
+pre.mermaid{background:var(--surface);color:var(--fg);border:1px solid var(--line);text-align:center}
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:20px 60px}
+  nav.toc{position:static}
+  nav.toc ol{display:flex;flex-wrap:wrap;gap:6px}
+  nav.toc a{background:var(--surface);border:1px solid var(--line);padding:4px 10px;font-size:13px}
+  .calc{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+  <div class="brand"><i></i>FINDRIVE</div>
+  <ol>
+    <li><a href="#visao">Visão geral</a></li>
+    <li><a href="#ferramentas">Ferramentas</a></li>
+    <li><a href="#pastas">Pastas</a></li>
+    <li><a href="#mvvm">Arquitetura MVVM-C</a></li>
+    <li><a href="#login">Uma cena por dentro</a></li>
+    <li><a href="#core">O núcleo (core)</a></li>
+    <li><a href="#navegacao">Navegação e eventos</a></li>
+    <li><a href="#regras">Regras de negócio</a></li>
+    <li><a href="#servidor">Servidor mock</a></li>
+    <li><a href="#ds">Design system e Figma</a></li>
+    <li><a href="#testes">Testes</a></li>
+    <li><a href="#git">Git e commits</a></li>
+    <li><a href="#explicar">Como explicar</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Guia de estudo</div>
+  <h1>Como o FINDRIVE foi construído</h1>
+  <p class="lede">O app inteiro explicado em ordem: a ideia, as ferramentas, a arquitetura MVVM-C, o caminho de um clique até o banco de dados, as contas da meta e o servidor. No fim há um roteiro para você apresentar o projeto.</p>
+</header>
+
+<!-- ============ 1 ============ -->
+<section id="visao">
+  <h2>Visão geral</h2>
+  <p class="sub">O projeto tem três peças, cada uma com um papel.</p>
+  <p>O FINDRIVE é um copiloto financeiro para motoristas de Uber, 99 e iFood. Ele responde uma pergunta: <b>quanto eu preciso faturar hoje para pagar minhas contas e ainda ter lucro?</b> Isso é a <b>meta reversa</b>. Em vez de olhar para trás (quanto ganhei), ela parte do que você precisa e calcula para frente.</p>
+  <div class="roles">
+    <div class="role"><span class="tag">FINDRIVE/lib</span><b>App Flutter</b><p>As telas e a lógica. Escrito em Dart, roda no Android, na web e no desktop.</p></div>
+    <div class="role"><span class="tag">findrive-design-system</span><b>Design system</b><p>Cores, fontes, espaçamentos e componentes prontos, em um repositório separado para usar em outros projetos.</p></div>
+    <div class="role"><span class="tag">FINDRIVE/server</span><b>Servidor mock</b><p>Uma API falsa, mas funcional, feita com json-server. Faz login e grava tudo em <code>db.json</code>.</p></div>
+  </div>
+<pre class="mermaid">
+flowchart LR
+  U([Motorista]) --> APP[App Flutter<br/>telas + lógica]
+  DS[Design system<br/>repositório separado] -. pacote do GitHub .-> APP
+  APP -- HTTP + token JWT --> API[json-server<br/>porta 3000]
+  API --> DB[(db.json)]
+</pre>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="ferramentas">
+  <h2>Ferramentas</h2>
+  <p class="sub">O que usamos e por quê.</p>
+  <div class="tbl"><table>
+    <tr><th>Ferramenta</th><th>Para que serve no projeto</th></tr>
+    <tr><td><b>Flutter 3.47 + Dart</b></td><td>Framework do app. Um só código gera Android, web e desktop. Tudo na tela é um <i>widget</i>.</td></tr>
+    <tr><td><code>http</code></td><td>Pacote que faz as chamadas para a API (GET, POST, PATCH, DELETE).</td></tr>
+    <tr><td><code>shared_preferences</code></td><td>Guarda a sessão (token do login) no aparelho, para você continuar logada depois de fechar o app.</td></tr>
+    <tr><td><code>findrive_design_system</code></td><td>Nosso pacote de componentes visuais, baixado do GitHub pela tag <code>v1.0.0</code>.</td></tr>
+    <tr><td><b>Node.js</b></td><td>Roda o servidor mock (JavaScript fora do navegador).</td></tr>
+    <tr><td><code>json-server</code></td><td>Cria uma API REST completa a partir de um arquivo JSON, sem escrever banco de dados.</td></tr>
+    <tr><td><code>json-server-auth</code></td><td>Acrescenta cadastro, login e regras de permissão ao json-server.</td></tr>
+    <tr><td><code>jsonwebtoken</code></td><td>Lê o token JWT para saber qual motorista está fazendo o pedido.</td></tr>
+    <tr><td><code>flutter_test</code> + <code>flutter_lints</code></td><td>Testes automáticos e análise de qualidade do código (<code>flutter analyze</code>).</td></tr>
+    <tr><td><b>Figma</b></td><td>Protótipo de UI/UX: tokens, componentes e as 6 telas.</td></tr>
+    <tr><td><b>Git + GitHub + gh</b></td><td>Versionamento, branches <code>develop</code>/<code>master</code> e Pull Requests.</td></tr>
+    <tr><td><b>Android Studio</b></td><td>IDE e emulador Android.</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="pastas">
+  <h2>Pastas</h2>
+  <p class="sub">Cada tela é uma pasta em <code>lib/scenes</code>; tudo o que é compartilhado fica em <code>lib/core</code>.</p>
+<div class="tree">FINDRIVE/
+├─ lib/
+│  ├─ main.dart                 <span class="d">← ponto de partida do app</span>
+│  ├─ core/                     <span class="d">← peças usadas por todas as telas</span>
+│  │  ├─ di/app_dependencies.dart   <span class="d">← "caixa de ferramentas" global</span>
+│  │  ├─ events/data_events.dart    <span class="d">← aviso "algo foi salvo"</span>
+│  │  ├─ models/                    <span class="d">← Goal, Shift, Vehicle, FixedExpense…</span>
+│  │  ├─ network/                   <span class="d">← ApiClient, ApiConfig, ApiException</span>
+│  │  └─ session/                   <span class="d">← Session e SessionStore</span>
+│  └─ scenes/                   <span class="d">← uma pasta por tela</span>
+│     ├─ login/   home/   goal_calculator/   shift_log/
+│     ├─ vehicle_setup/   maintenance_vault/   fixed_expenses/
+│     ├─ smart_shift/   overlay_preview/   main_nav/   shared/
+├─ server/
+│  ├─ server.js                 <span class="d">← a API mock</span>
+│  ├─ db.seed.json              <span class="d">← dados iniciais (modelo)</span>
+│  └─ db.json                   <span class="d">← banco de verdade, criado na 1ª execução</span>
+├─ test/                        <span class="d">← 35 testes</span>
+└─ docs/                        <span class="d">← especificação e este guia</span></div>
+  <p>Dentro de cada cena, sempre os mesmos cinco arquivos. Exemplo de <code>scenes/login/</code>:</p>
+<div class="tree">login_view.dart          <span class="d">V  – o que aparece na tela</span>
+login_view_model.dart    <span class="d">VM – estado e ações</span>
+login_coordinator.dart   <span class="d">C  – para onde ir depois</span>
+login_factory.dart       <span class="d">     monta tudo e liga as peças</span>
+server_login.dart        <span class="d">     de onde vêm os dados</span></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="mvvm">
+  <h2>Arquitetura MVVM-C</h2>
+  <p class="sub">Model, View, ViewModel e Coordinator. A mesma do projeto de referência <code>carteira-alunos-cap06</code>.</p>
+  <p>A ideia central é <b>separar responsabilidades</b>: quem desenha não calcula, quem calcula não sabe de onde vêm os dados, e quem busca os dados não sabe que existe uma tela. Assim cada parte pode ser trocada ou testada sozinha.</p>
+  <div class="roles">
+    <div class="role"><span class="tag">M · Model</span><b>Os dados</b><p>Classes como <code>GoalModel</code> e <code>ShiftModel</code>. Sabem converter de/para JSON e fazer contas sobre si mesmas.</p></div>
+    <div class="role"><span class="tag">V · View</span><b>A tela</b><p>Só desenha o que o ViewModel diz e repassa os toques. Não faz contas nem chama a API.</p></div>
+    <div class="role"><span class="tag">VM · ViewModel</span><b>O cérebro</b><p>Guarda o estado (carregando, erro, valores), valida e chama o servidor. Avisa a tela com <code>notifyListeners()</code>.</p></div>
+    <div class="role"><span class="tag">C · Coordinator</span><b>O GPS</b><p>Decide para qual tela ir. O ViewModel só diz "terminei o login", sem saber qual é a próxima tela.</p></div>
+    <div class="role"><span class="tag">Server</span><b>A fonte de dados</b><p>Uma interface com duas versões: <code>Remote*</code> (API real) e <code>Default*</code>/<code>InMemory*</code> (offline, para testes).</p></div>
+    <div class="role"><span class="tag">Factory</span><b>A montadora</b><p>Cria o Server, o Coordinator e o ViewModel e entrega a View pronta.</p></div>
+  </div>
+<pre class="mermaid">
+flowchart LR
+  F[Factory] -->|cria| V[View]
+  F -->|cria| VM[ViewModel]
+  F -->|injeta| S[Server]
+  F -->|injeta| C[Coordinator]
+  V -- toque do usuário --> VM
+  VM -- notifyListeners --> V
+  VM -- busca/salva --> S
+  VM -- navegar --> C
+  S -- usa --> M[Models]
+</pre>
+  <div class="note"><b>Por que isso importa</b>Como o ViewModel recebe um <code>ServerLogin</code> (uma interface) e não uma classe fixa, o teste entrega um servidor falso e o app entrega o real. Isso se chama <b>injeção de dependência</b>.</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="login">
+  <h2>Uma cena por dentro: o login</h2>
+  <p class="sub">O caminho completo de um toque em "Entrar" até o banco de dados e de volta.</p>
+<pre class="mermaid">
+sequenceDiagram
+  actor M as Motorista
+  participant V as LoginView
+  participant VM as LoginViewModel
+  participant S as RemoteServerLogin
+  participant A as ApiClient
+  participant API as json-server
+  M->>V: digita e-mail e senha
+  V->>VM: onEmailChanged / onPasswordChanged
+  M->>V: toca "Entrar"
+  V->>VM: submit(context)
+  VM->>VM: isLoading = true
+  VM->>S: fetchLogin(email, senha)
+  S->>A: post('/login', {...})
+  A->>API: POST http://localhost:3000/login
+  API-->>A: { accessToken, user }
+  A-->>S: JSON
+  S->>S: sessionStore.save(sessão)
+  S-->>VM: ok
+  VM->>VM: coordinator.navigateToHome
+  VM-->>V: notifyListeners (isLoading = false)
+</pre>
+  <ol class="steps">
+    <li><b>O app começa no <code>main()</code>.</b> Carrega a sessão salva, cria a caixa de ferramentas global (<code>AppDependencies</code>) e abre a tela de login pela Factory.
+<p class="file">lib/main.dart</p>
+<pre><code><span class="k">Future</span>&lt;void&gt; main() <span class="k">async</span> {
+  <span class="k">final</span> sessionStore = SharedPrefsSessionStore();
+  <span class="k">await</span> sessionStore.load();               <span class="c">// lê o token salvo no aparelho</span>
+  AppDependencies.instance = AppDependencies(
+    sessionStore: sessionStore,
+    apiClient: ApiClient(sessionStore: sessionStore),
+  );
+  runApp(<span class="k">const</span> FindriveApp());            <span class="c">// home: LoginFactory.make()</span>
+}</code></pre></li>
+
+    <li><b>A Factory monta a cena.</b> Escolhe o servidor real e diz ao Coordinator para trocar para a navegação principal quando o login der certo.
+<p class="file">lib/scenes/login/login_factory.dart</p>
+<pre><code><span class="k">static</span> Widget make({LoginCoordinator? coordinator, ServerLogin? server}) {
+  <span class="k">final</span> serverLogin = server ?? RemoteServerLogin(AppDependencies.instance.apiClient);
+  <span class="k">final</span> loginCoordinator = coordinator ?? DefaultLoginCoordinator(
+    onLoginSuccess: (context) =&gt; Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) =&gt; <span class="k">const</span> MainNavScaffold())),
+  );
+  <span class="k">final</span> viewModel = LoginViewModel(serverLogin: serverLogin, coordinator: loginCoordinator);
+  <span class="k">return</span> LoginView(viewModel: viewModel);
+}</code></pre>
+    Repare no <code>server ?? ...</code>: se o teste passar um servidor, usa o do teste; se não, usa o real.</li>
+
+    <li><b>A View só desenha e repassa.</b> O <code>ListenableBuilder</code> redesenha a tela sempre que o ViewModel chama <code>notifyListeners()</code>.
+<pre><code>ListenableBuilder(
+  listenable: viewModel,
+  builder: (context, _) =&gt; AppButton(
+    label: <span class="s">'Entrar no FINDRIVE'</span>,
+    isLoading: viewModel.isLoading,          <span class="c">// a View lê o estado</span>
+    onPressed: () =&gt; viewModel.submit(context), <span class="c">// e repassa o toque</span>
+  ),
+)</code></pre></li>
+
+    <li><b>O ViewModel decide.</b> Liga o "carregando", chama o servidor, trata o erro em português e manda navegar.
+<p class="file">lib/scenes/login/login_view_model.dart</p>
+<pre><code><span class="k">Future</span>&lt;void&gt; submit(BuildContext context) <span class="k">async</span> {
+  <span class="k">if</span> (!canSubmit) <span class="k">return</span>;
+  _isLoading = <span class="k">true</span>; notifyListeners();
+  <span class="k">try</span> {
+    <span class="k">await</span> _serverLogin.fetchLogin(email: _email, password: _password);
+    <span class="k">if</span> (context.mounted) _coordinator.navigateToHome(context);
+  } <span class="k">on</span> ApiException <span class="k">catch</span> (e) {
+    _errorMessage = e.isNetworkError
+        ? <span class="s">'Servidor indisponível. Rode "npm start" na pasta server.'</span>
+        : e.message;
+  } <span class="k">finally</span> {
+    _isLoading = <span class="k">false</span>; notifyListeners();
+  }
+}</code></pre></li>
+
+    <li><b>O Server fala com a API</b> e guarda a sessão. Também traduz as mensagens do json-server-auth ("Incorrect password" vira "E-mail ou senha incorretos.").
+<p class="file">lib/scenes/login/server_login.dart</p>
+<pre><code><span class="k">final</span> json = <span class="k">await</span> _api.post(<span class="s">'/login'</span>, {<span class="s">'email'</span>: email.trim().toLowerCase(), <span class="s">'password'</span>: password});
+<span class="k">await</span> _api.sessionStore.save(Session.fromAuthJson(json));  <span class="c">// token + id do motorista</span></code></pre></li>
+
+    <li><b>O ApiClient monta o pedido HTTP</b> e coloca o token em todas as chamadas seguintes: <code>Authorization: Bearer &lt;token&gt;</code>. Detalhes em <a href="#core">O núcleo</a>.</li>
+  </ol>
+  <p>Todas as outras telas seguem exatamente esse desenho. Se você entendeu o login, entendeu Meta, Turnos, Veículo, Manutenção e Despesas.</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="core">
+  <h2>O núcleo (core)</h2>
+  <p class="sub">Peças que todas as telas usam.</p>
+
+  <h3>ApiClient: o carteiro</h3>
+  <p>Um único lugar que sabe fazer HTTP. Recebe o caminho (<code>/goals</code>), monta a URL, coloca os cabeçalhos e o token, converte o corpo em JSON e transforma erros em <code>ApiException</code>.</p>
+<pre><code><span class="k">final</span> token = _sessionStore.current?.token;
+<span class="k">if</span> (token != <span class="k">null</span>) request.headers[<span class="s">'Authorization'</span>] = <span class="s">'Bearer $token'</span>;
+...
+<span class="k">if</span> (response.statusCode &gt;= 200 &amp;&amp; response.statusCode &lt; 300) <span class="k">return</span> decoded;
+<span class="k">throw</span> ApiException(statusCode: response.statusCode, message: ...);</code></pre>
+
+  <h3>ApiConfig: onde está o servidor</h3>
+  <p>O emulador Android é um computador dentro do computador. Para ele, <code>localhost</code> é o próprio emulador. Por isso, no Android usamos o endereço especial <code>10.0.2.2</code>, que aponta para o seu PC. Em um celular físico, passa-se o IP com <code>--dart-define=API_BASE_URL=...</code>.</p>
+
+  <h3>SessionStore: lembrar do login</h3>
+  <p>Uma interface com duas versões: <code>SharedPrefsSessionStore</code> grava no aparelho, e <code>InMemorySessionStore</code> só na memória (usada nos testes).</p>
+
+  <h3>AppDependencies: a caixa de ferramentas</h3>
+  <p>Criada uma vez no <code>main()</code>, guarda o <code>sessionStore</code>, o <code>apiClient</code> e os <code>events</code>. As Factories pegam o que precisam dela. Também expõe <code>userId</code>, o id do motorista logado.</p>
+
+  <h3>Models: os dados com suas contas</h3>
+  <p>Cada model tem três métodos padrão:</p>
+  <ul>
+    <li><code>fromJson</code>: transforma o JSON que veio da API em objeto Dart.</li>
+    <li><code>toJson</code>: o caminho inverso, para enviar.</li>
+    <li><code>copyWith</code>: cria uma cópia mudando só alguns campos. Os models são <b>imutáveis</b>: nunca se altera um objeto, cria-se outro.</li>
+  </ul>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="navegacao">
+  <h2>Navegação e eventos</h2>
+  <p class="sub">Como as cinco abas convivem e conversam.</p>
+  <h3>MainNavScaffold e IndexedStack</h3>
+  <p>Depois do login, o app mostra a barra inferior com Início, Meta, Turnos, Manutenção e Veículo. As cinco telas são criadas <b>uma única vez</b> no <code>initState</code> e ficam empilhadas num <code>IndexedStack</code>, que mostra só a da aba escolhida.</p>
+  <div class="note bug"><b>Bug que isso resolveu</b>Antes, as telas eram recriadas a cada troca de aba. Você escolhia o modelo do veículo, ia para outra aba e, ao voltar, a edição tinha sumido. Com o <code>IndexedStack</code> as telas continuam vivas.</div>
+
+  <h3>DataEvents: "alguém salvou algo"</h3>
+  <p>Se as telas ficam vivas, como a Meta sabe que você trocou o veículo? Usamos o padrão <b>Observer</b>: um objeto central avisa todo mundo que está escutando.</p>
+<pre><code><span class="k">class</span> DataEvents <span class="k">extends</span> ChangeNotifier {
+  <span class="k">void</span> changed() =&gt; notifyListeners();
+}
+
+<span class="c">// No ViewModel do Veículo, depois de salvar:</span>
+_events?.changed();
+
+<span class="c">// Nos outros ViewModels, no construtor:</span>
+_events?.addListener(_onDataChanged);   <span class="c">// recarrega os dados</span></code></pre>
+  <p>Detalhe importante: se a tela tem uma edição <b>não salva</b>, ela não recarrega por cima do que você digitou. Só atualiza os números calculados.</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="regras">
+  <h2>Regras de negócio</h2>
+  <p class="sub">As contas que fazem o app ser útil.</p>
+
+  <h3>A meta reversa</h3>
+  <p>Fica em <code>lib/core/models/goal_model.dart</code>. A lógica, em português:</p>
+  <ol class="steps">
+    <li><b>Custo fixo por dia</b> = (contas da casa + contas do veículo) ÷ dias trabalhados no mês.</li>
+    <li><b>Lucro por dia</b> = lucro desejado no mês ÷ dias trabalhados.</li>
+    <li><b>Líquido necessário</b> = custo fixo por dia + lucro por dia.</li>
+    <li><b>Meta bruta</b> = líquido ÷ (1 − % manutenção − % combustível). É "reversa" porque parte do que sobra e calcula quanto precisa entrar, já que manutenção e combustível saem do faturamento.</li>
+    <li><b>Corridas</b> = meta bruta ÷ ticket médio (arredondado para cima). <b>Horas</b> = meta bruta ÷ (ticket × corridas por hora).</li>
+  </ol>
+<pre><code><span class="k">double get</span> dailyGrossTarget {
+  <span class="k">final</span> marginDivider = 1.0 - maintenanceRetentionRate - fuelExpenseRate;
+  <span class="k">if</span> (marginDivider &lt;= 0.1) <span class="k">return</span> dailyNetRequired * 1.5;  <span class="c">// proteção contra divisão absurda</span>
+  <span class="k">return</span> dailyNetRequired / marginDivider;
+}</code></pre>
+
+  <p>Teste a conta. Esta calculadora usa as mesmas fórmulas do app (os valores iniciais são um exemplo):</p>
+  <div class="calc" id="calc">
+    <div>
+      <label for="c-veic">Tipo e categoria
+        <select id="c-veic">
+          <option value="car-x">Carro a combustão · UberX</option>
+          <option value="car-comfort">Carro a combustão · Comfort</option>
+          <option value="car-black">Carro a combustão · Black</option>
+          <option value="ev-x">Carro elétrico · UberX</option>
+          <option value="ev-black">Carro elétrico · Black (premium)</option>
+          <option value="moto">Moto</option>
+        </select></label>
+      <label for="c-lucro">Lucro desejado no mês (R$)<input id="c-lucro" type="number" value="3000" min="0" step="100"></label>
+      <label for="c-casa">Contas da casa (R$)<input id="c-casa" type="number" value="2100" min="0" step="50"></label>
+      <label for="c-veiculo">Contas do veículo (R$)<input id="c-veiculo" type="number" value="2720" min="0" step="50"></label>
+      <label for="c-dias">Dias trabalhados no mês<input id="c-dias" type="number" value="22" min="1" max="31"></label>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="big"><span><small>Meta bruta de hoje</small><span id="o-bruta">–</span></span></div>
+      <div><span>Custo fixo por dia</span><span id="o-fixo">–</span></div>
+      <div><span>Lucro por dia</span><span id="o-lucro">–</span></div>
+      <div><span>Líquido necessário</span><span id="o-liq">–</span></div>
+      <div><span>Margem (1 − manut. − comb.)</span><span id="o-margem">–</span></div>
+      <div><span>Para a manutenção</span><span id="o-manut">–</span></div>
+      <div><span>Para combustível/energia</span><span id="o-comb">–</span></div>
+      <div><span>Corridas no dia</span><span id="o-corr">–</span></div>
+      <div><span>Horas online</span><span id="o-horas">–</span></div>
+    </div>
+  </div>
+
+  <h3>Perfil do veículo</h3>
+  <p>Fica em <code>lib/core/models/vehicle_profile.dart</code>. Ao salvar o veículo, esses números são gravados na meta e na manutenção (<code>applyOperatingProfile</code>). São estimativas iniciais para o mercado brasileiro.</p>
+  <div class="tbl"><table>
+    <tr><th>Veículo</th><th>Ticket</th><th>Corridas/h</th><th>Combustível/energia</th><th>Desgaste/km</th><th>Reserva</th></tr>
+    <tr><td>Moto</td><td class="num">R$ 9,50</td><td class="num">3,2</td><td class="num">15%</td><td class="num">R$ 0,09</td><td class="num">8%</td></tr>
+    <tr><td>Combustão · X</td><td class="num">R$ 18,00</td><td class="num">2,0</td><td class="num">24%</td><td class="num">R$ 0,16</td><td class="num">10%</td></tr>
+    <tr><td>Combustão · Comfort</td><td class="num">R$ 24,00</td><td class="num">2,0</td><td class="num">24%</td><td class="num">R$ 0,16</td><td class="num">10%</td></tr>
+    <tr><td>Combustão · Black</td><td class="num">R$ 36,00</td><td class="num">1,6</td><td class="num">24%</td><td class="num">R$ 0,22</td><td class="num">10%</td></tr>
+    <tr><td>Elétrico · X</td><td class="num">R$ 18,00</td><td class="num">2,0</td><td class="num">8%</td><td class="num">R$ 0,10</td><td class="num">8%</td></tr>
+    <tr><td>Elétrico · Black</td><td class="num">R$ 40,00</td><td class="num">1,6</td><td class="num">8%</td><td class="num">R$ 0,14</td><td class="num">8%</td></tr>
+  </table></div>
+  <p>Modelos marcados como premium (BYD Seal, Volvo EX30, Corolla…) mudam a categoria para Black automaticamente.</p>
+
+  <h3>Turnos e almoço</h3>
+  <p>Fica em <code>ShiftModel.netSeconds</code>: tempo online = (fim − início) − minutos de almoço. Assim a pausa não infla as horas nem derruba o "ganho por hora".</p>
+<pre><code><span class="k">static int</span> netSeconds(DateTime start, DateTime end, <span class="k">int</span> breakMinutes) {
+  <span class="k">final</span> total = end.difference(start).inSeconds - breakMinutes * 60;
+  <span class="k">return</span> total &gt; 0 ? total : 0;      <span class="c">// nunca negativo</span>
+}</code></pre>
+
+  <h3>Despesas fixas</h3>
+  <p>Cada despesa tem nome, valor, dia de vencimento e categoria (casa ou veículo). Ao salvar ou excluir, o servidor remoto soma as duas categorias e grava na meta (<code>householdFixedCosts</code> e <code>vehicleFixedCosts</code>). É por isso que a meta muda sozinha quando você cadastra uma dívida.</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="servidor">
+  <h2>Servidor mock</h2>
+  <p class="sub"><code>server/server.js</code>: uma API de verdade, sem precisar de banco de dados.</p>
+  <p>O <b>json-server</b> lê o <code>db.json</code> e cria rotas para cada lista automaticamente. Se o arquivo tem <code>"goals": [...]</code>, passam a existir <code>GET /goals</code>, <code>POST /goals</code>, <code>PATCH /goals/1</code> e <code>DELETE /goals/1</code>. Tudo o que muda é gravado de volta no arquivo.</p>
+
+  <h3>O caminho de um pedido dentro do servidor</h3>
+<pre class="mermaid">
+flowchart TB
+  R[Pedido chega<br/>GET /expenses] --> M1[Nosso filtro de segurança<br/>troca userId pelo dono do token]
+  M1 --> M2[Regras 600 / 444<br/>json-server-auth]
+  M2 --> M3[auth: confere o token JWT]
+  M3 --> M4[router do json-server<br/>lê/grava db.json]
+  M4 --> RES[Resposta JSON]
+</pre>
+
+  <h3>Login com token (JWT)</h3>
+  <p>O <code>POST /login</code> devolve um <code>accessToken</code>. É uma "pulseira de show": o app mostra essa pulseira em todo pedido e o servidor sabe quem é você sem pedir a senha de novo. Dentro do token vai o id do motorista (<code>sub</code>).</p>
+
+  <h3>Regras de permissão</h3>
+<pre><code><span class="k">const</span> rules = auth.rewriter({
+  vehicles: 600, goals: 600, shifts: 600,      <span class="c">// 600 = só o dono lê e escreve</span>
+  maintenance: 600, alerts: 600, expenses: 600,
+  smartShifts: 444,                             <span class="c">// 444 = qualquer um só lê</span>
+});</code></pre>
+  <p>Os números vêm das permissões do Linux: 6 = ler + escrever, 4 = só ler.</p>
+
+  <div class="note bug"><b>Falha de segurança que corrigimos</b>A regra 600 protegia <code>/expenses/1</code>, mas não listas como <code>/expenses?userId=1</code>. A Juliana conseguia ver as contas do Carlos trocando o número. Criamos um filtro que lê o token e <b>força</b> o <code>userId</code> do dono, ignorando o que veio na URL.</div>
+<pre><code><span class="k">const</span> { sub } = jwt.verify(token, JWT_SECRET_KEY);    <span class="c">// quem é você de verdade</span>
+<span class="k">const</span> params = <span class="k">new</span> URLSearchParams(req.url.split(<span class="s">'?'</span>)[1] || <span class="s">''</span>);
+params.set(<span class="s">'userId'</span>, String(sub));                   <span class="c">// sobrescreve o que veio na URL</span>
+req.url = <span class="s">`${req.path}?${params}`</span>;</code></pre>
+
+  <h3>Dados iniciais e migração</h3>
+  <ul>
+    <li><b>Seed:</b> na primeira execução, o <code>db.seed.json</code> é copiado para <code>db.json</code>. <code>npm run reset</code> volta ao início.</li>
+    <li><b>Cadastro novo:</b> quem se cadastra já ganha veículo, meta, carteira, despesas e um turno, para nenhuma tela abrir vazia.</li>
+    <li><b>Migração:</b> um <code>db.json</code> antigo ganha os campos novos (tipo do veículo, corridas por hora, despesas) ao iniciar, sem perder nada.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Método</th><th>Rota</th><th>Para quê</th></tr>
+    <tr><td>POST</td><td><code>/register</code>, <code>/login</code></td><td>Cadastro e login, devolvem o token</td></tr>
+    <tr><td>GET/PATCH</td><td><code>/vehicles</code>, <code>/goals</code>, <code>/maintenance</code></td><td>Veículo, meta e carteira de manutenção</td></tr>
+    <tr><td>GET/POST/PATCH/DELETE</td><td><code>/shifts</code>, <code>/expenses</code></td><td>Turnos e despesas fixas</td></tr>
+    <tr><td>GET</td><td><code>/alerts</code>, <code>/smartShifts</code></td><td>Alertas e mapa de calor (público)</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="ds">
+  <h2>Design system e Figma</h2>
+  <p class="sub">A identidade visual em um pacote reutilizável.</p>
+  <p>O repositório <a href="https://github.com/jeovannafonseca25-hue/findrive-design-system">findrive-design-system</a> é um pacote Flutter com três camadas:</p>
+  <div class="roles">
+    <div class="role"><span class="tag">tokens/</span><b>Os valores básicos</b><p>Cores (amarelo 99 <code>#FFC700</code>, preto Uber <code>#121212</code>), tipografia, espaçamentos, raios, durações.</p></div>
+    <div class="role"><span class="tag">theme/</span><b>O tema</b><p><code>AppTheme.light()</code> e <code>AppTheme.dark()</code> aplicam os tokens no Material.</p></div>
+    <div class="role"><span class="tag">components/</span><b>As peças prontas</b><p><code>AppButton</code>, <code>AppTextField</code>, <code>AppScaffold</code>, <code>StateView</code>, <code>Gap</code>, cards de meta e de manutenção.</p></div>
+  </div>
+  <p>O app consome o pacote direto do GitHub, travado em uma versão:</p>
+<pre><code>findrive_design_system:
+  git:
+    url: https://github.com/jeovannafonseca25-hue/findrive-design-system.git
+    ref: v1.0.0          <span class="c"># tag: o app não quebra se o design system mudar</span></code></pre>
+  <p>Regra das Views: <b>só usar componentes e tokens do design system</b>, nunca cores ou tamanhos soltos. Assim, mudar o amarelo no pacote muda o app inteiro. O <a href="https://www.figma.com/design/bsB96Qm9utthAQBjzQJXAl">arquivo do Figma</a> espelha os mesmos tokens, componentes e as 6 telas.</p>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="testes">
+  <h2>Testes</h2>
+  <p class="sub">35 testes, rodando com <code>flutter test</code>.</p>
+  <p>Graças à injeção de dependência, os testes entregam peças <b>falsas</b> (fakes) no lugar do servidor e do coordinator, e verificam o comportamento sem internet:</p>
+<pre><code><span class="k">class</span> _FakeServerLogin <span class="k">implements</span> ServerLogin {
+  <span class="k">int</span> calls = 0;
+  <span class="k">@override</span>
+  <span class="k">Future</span>&lt;void&gt; fetchLogin({...}) <span class="k">async</span> { calls++; }
+}
+<span class="c">// O teste toca no botão e confere: calls == 1 e o coordinator navegou.</span></code></pre>
+  <ul>
+    <li><b>Testes de widget</b> (<code>*_view_test.dart</code>): montam a tela e simulam toques.</li>
+    <li><b>Testes de ViewModel</b>: validações, como "fim do turno antes do início" e "despesa sem nome".</li>
+    <li><b>Testes dos servidores remotos</b> (<code>test/core/remote_servers_test.dart</code>): usam um cliente HTTP falso para conferir rotas e JSON.</li>
+    <li><b>Testes de regra</b> (<code>vehicle_profile_test.dart</code>): moto tem ticket menor, elétrico premium tem ticket maior.</li>
+  </ul>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="git">
+  <h2>Git e commits</h2>
+  <p class="sub">Histórico organizado em passos que contam a história do projeto.</p>
+  <p>Trabalho na branch <code>develop</code>, entrega por Pull Request para <code>master</code>. As mensagens seguem o padrão <b>Conventional Commits</b>: <code>tipo(área): o que mudou</code>.</p>
+  <div class="tbl"><table>
+    <tr><th>Tipo</th><th>Quando usar</th><th>Exemplo do projeto</th></tr>
+    <tr><td><code>feat</code></td><td>Funcionalidade nova</td><td><code>feat(expenses): register fixed bills and debts that feed the goal</code></td></tr>
+    <tr><td><code>fix</code></td><td>Correção de bug</td><td><code>fix(test): point scene tests to the findrive package</code></td></tr>
+    <tr><td><code>build</code></td><td>Dependências e build</td><td><code>build: pin findrive_design_system to its GitHub release v1.0.0</code></td></tr>
+    <tr><td><code>docs</code></td><td>Documentação</td><td><code>docs: document mock server, Android Studio setup and architecture</code></td></tr>
+    <tr><td><code>chore</code></td><td>Manutenção geral</td><td><code>chore: inicializacao do projeto FINDRIVE</code></td></tr>
+  </table></div>
+  <p>A ordem dos commits segue as camadas: primeiro o núcleo (<code>core</code>), depois o servidor, depois cada tela e por fim a documentação. Cada commit compila e passa nos testes sozinho.</p>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="explicar">
+  <h2>Como explicar</h2>
+  <p class="sub">Um roteiro de dois minutos e as perguntas que costumam aparecer.</p>
+  <ol class="steps">
+    <li><b>O problema.</b> "Motorista de app não sabe quanto precisa faturar por dia. O FINDRIVE calcula a meta reversa: parte das contas e do lucro desejado e chega no faturamento, nas corridas e nas horas."</li>
+    <li><b>As três peças.</b> "App em Flutter, design system em repositório próprio para reaproveitar, e uma API mock com json-server que faz login com JWT e grava em JSON."</li>
+    <li><b>A arquitetura.</b> "MVVM-C: a View só desenha, o ViewModel guarda o estado e as regras, o Coordinator navega, o Server busca dados e a Factory monta tudo. Cada tela tem esses cinco arquivos."</li>
+    <li><b>Um exemplo.</b> Conte o caminho do login (seção 5), do toque até o <code>db.json</code>.</li>
+    <li><b>O diferencial.</b> "Muda com o veículo: moto, elétrico ou combustão, e categoria. Turnos editáveis com almoço. Despesas fixas que entram na meta. E corrigimos uma falha de segurança no servidor."</li>
+    <li><b>Qualidade.</b> "35 testes automáticos, <code>flutter analyze</code> limpo e commits no padrão Conventional Commits com PR."</li>
+  </ol>
+  <h3>Perguntas frequentes</h3>
+  <div class="qa">
+    <details><summary>Por que MVVM e não colocar tudo na tela?</summary><p>Porque separar facilita testar e mudar. Dá para trocar o servidor real por um falso sem tocar na tela, e testar regras sem abrir o app.</p></details>
+    <details><summary>Qual a diferença entre View e ViewModel?</summary><p>A View é o desenho (widgets). O ViewModel é o estado e as ações; ele não sabe como a tela é desenhada, só avisa com <code>notifyListeners()</code> que algo mudou.</p></details>
+    <details><summary>Para que serve o Coordinator?</summary><p>Tirar a navegação de dentro do ViewModel. O ViewModel diz "o login terminou" e o Coordinator decide qual tela abrir. Isso permite reaproveitar a cena em outro fluxo e testar a navegação com um coordinator falso.</p></details>
+    <details><summary>O que é a Factory?</summary><p>É quem monta a cena: cria o servidor, o coordinator e o ViewModel e liga tudo na View. É onde acontece a injeção de dependência.</p></details>
+    <details><summary>Por que um mock e não um back-end real?</summary><p>Para desenvolver e demonstrar o app com login e dados persistidos sem montar banco e servidor de produção. Como o app fala HTTP e REST, trocar por uma API real depois exige mudar só a URL e, se preciso, os <code>Remote*</code>.</p></details>
+    <details><summary>O que é JWT?</summary><p>Um token assinado que o servidor entrega no login. O app envia o token em cada pedido no cabeçalho <code>Authorization: Bearer</code>, e o servidor sabe quem é o motorista sem pedir a senha de novo.</p></details>
+    <details><summary>Por que 10.0.2.2 no Android?</summary><p>Porque dentro do emulador, <code>localhost</code> é o próprio emulador. O endereço 10.0.2.2 é o atalho do emulador para chegar no computador onde o servidor está rodando.</p></details>
+    <details><summary>Por que o design system é um repositório separado?</summary><p>Para reaproveitar a identidade visual em outros apps e versionar independente. O app usa a tag <code>v1.0.0</code>, então mudanças no design system não quebram o app sem querer.</p></details>
+    <details><summary>Como as telas se atualizam umas às outras?</summary><p>Pelo <code>DataEvents</code>, um padrão Observer. Quem salva chama <code>changed()</code>; quem escuta recarrega, a não ser que tenha uma edição não salva.</p></details>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  // Mesmos números de lib/core/models/vehicle_profile.dart e goal_model.dart
+  var P = {
+    'car-x':      {t:18, r:2.0, e:0.24, m:0.10},
+    'car-comfort':{t:24, r:2.0, e:0.24, m:0.10},
+    'car-black':  {t:36, r:1.6, e:0.24, m:0.10},
+    'ev-x':       {t:18, r:2.0, e:0.08, m:0.08},
+    'ev-black':   {t:40, r:1.6, e:0.08, m:0.08},
+    'moto':       {t:9.5,r:3.2, e:0.15, m:0.08}
+  };
+  var brl = function(v){return 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});};
+  var $ = function(id){return document.getElementById(id);};
+  function num(id){var v = parseFloat($(id).value); return isFinite(v) ? v : 0;}
+  function run(){
+    var p = P[$('c-veic').value];
+    var dias = Math.max(1, Math.round(num('c-dias')));
+    var fixo = (num('c-casa') + num('c-veiculo')) / dias;
+    var lucro = num('c-lucro') / dias;
+    var liq = fixo + lucro;
+    var margem = 1 - p.m - p.e;
+    var bruta = margem <= 0.1 ? liq * 1.5 : liq / margem;
+    $('o-fixo').textContent = brl(fixo);
+    $('o-lucro').textContent = brl(lucro);
+    $('o-liq').textContent = brl(liq);
+    $('o-margem').textContent = (margem*100).toFixed(0) + '%';
+    $('o-bruta').textContent = brl(bruta);
+    $('o-manut').textContent = brl(bruta * p.m);
+    $('o-comb').textContent = brl(bruta * p.e);
+    $('o-corr').textContent = Math.ceil(bruta / p.t) + ' corridas';
+    $('o-horas').textContent = (bruta / (p.t * p.r)).toFixed(1).replace('.', ',') + ' h';
+  }
+  ['c-veic','c-lucro','c-casa','c-veiculo','c-dias'].forEach(function(id){
+    $(id).addEventListener('input', run); $(id).addEventListener('change', run);
+  });
+  run();
+})();
+</script>
