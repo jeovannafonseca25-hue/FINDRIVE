@@ -6,7 +6,12 @@ const path = require('path');
 const jsonServer = require('json-server');
 const auth = require('json-server-auth');
 const jwt = require('jsonwebtoken');
-const { JWT_SECRET_KEY } = require('json-server-auth/dist/constants');
+const authConstants = require('json-server-auth/dist/constants');
+
+// json-server-auth signs tokens for 1h, so an app left open for a while
+// starts failing with "jwt expired". A week is enough for a mock.
+authConstants.JWT_EXPIRES_IN = '7d';
+const { JWT_SECRET_KEY } = authConstants;
 
 const PORT = Number(process.env.PORT) || 3000;
 const DB_FILE = path.join(__dirname, 'db.json');
