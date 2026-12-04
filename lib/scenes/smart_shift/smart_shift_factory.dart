@@ -1,3 +1,5 @@
+import '../../core/di/app_dependencies.dart';
+
 import 'package:flutter/widgets.dart';
 
 import 'server_smart_shift.dart';
@@ -11,7 +13,8 @@ abstract final class SmartShiftFactory {
     SmartShiftCoordinator? coordinator,
     ServerSmartShift? server,
   }) {
-    final serverShift = server ?? const DefaultServerSmartShift();
+    final serverShift =
+        server ?? RemoteServerSmartShift(AppDependencies.instance.apiClient);
     final shiftCoordinator = coordinator ?? DefaultSmartShiftCoordinator();
     final viewModel = SmartShiftViewModel(
       server: serverShift,

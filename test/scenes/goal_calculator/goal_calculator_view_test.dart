@@ -1,10 +1,10 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
-import 'package:carteira_digital/core/models/goal_model.dart';
-import 'package:carteira_digital/scenes/goal_calculator/goal_calculator_coordinator.dart';
-import 'package:carteira_digital/scenes/goal_calculator/goal_calculator_factory.dart';
-import 'package:carteira_digital/scenes/goal_calculator/goal_calculator_view.dart';
-import 'package:carteira_digital/scenes/goal_calculator/goal_calculator_view_model.dart';
-import 'package:carteira_digital/scenes/goal_calculator/server_goal_calculator.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
+import 'package:findrive/core/models/goal_model.dart';
+import 'package:findrive/scenes/goal_calculator/goal_calculator_coordinator.dart';
+import 'package:findrive/scenes/goal_calculator/goal_calculator_factory.dart';
+import 'package:findrive/scenes/goal_calculator/goal_calculator_view.dart';
+import 'package:findrive/scenes/goal_calculator/goal_calculator_view_model.dart';
+import 'package:findrive/scenes/goal_calculator/server_goal_calculator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -34,19 +34,28 @@ class _FakeGoalCoordinator implements GoalCalculatorCoordinator {
   void pop(BuildContext context) {
     popCalls++;
   }
+
+  int expensesOpened = 0;
+  @override
+  void openFixedExpenses(BuildContext context) {
+    expensesOpened++;
+  }
 }
 
 Widget _app(Widget home) => MaterialApp(theme: AppTheme.dark(), home: home);
 
 void main() {
-  testWidgets('GoalCalculatorFactory.make builds GoalCalculatorView', (tester) async {
+  testWidgets('GoalCalculatorFactory.make builds GoalCalculatorView', (
+    tester,
+  ) async {
     final server = _FakeServerGoalCalculator();
     final coordinator = _FakeGoalCoordinator();
 
-    await tester.pumpWidget(_app(GoalCalculatorFactory.make(
-      server: server,
-      coordinator: coordinator,
-    )));
+    await tester.pumpWidget(
+      _app(
+        GoalCalculatorFactory.make(server: server, coordinator: coordinator),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(GoalCalculatorView), findsOneWidget);

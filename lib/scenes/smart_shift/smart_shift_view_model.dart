@@ -8,8 +8,8 @@ class SmartShiftViewModel extends ChangeNotifier {
   SmartShiftViewModel({
     required ServerSmartShift server,
     required SmartShiftCoordinator coordinator,
-  })  : _server = server,
-        _coordinator = coordinator {
+  }) : _server = server,
+       _coordinator = coordinator {
     load();
   }
 

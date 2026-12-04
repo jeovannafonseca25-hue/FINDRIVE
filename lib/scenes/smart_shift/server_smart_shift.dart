@@ -1,3 +1,5 @@
+import '../../core/network/api_client.dart';
+
 class SmartShiftData {
   const SmartShiftData({
     required this.dayOfWeek,
@@ -42,8 +44,7 @@ class DefaultServerSmartShift implements ServerSmartShift {
     return const SmartShiftData(
       dayOfWeek: 'Sexta-feira',
       recommendedWindow: '17:00 às 23:00',
-      reason:
-          'Alta concentração de saídas corporativas e eventos noturnos com tarifa dinâmica intensa nas plataformas.',
+      reason: 'Alta concentração de saídas corporativas e eventos noturnos com tarifa dinâmica intensa nas plataformas.',
       averageRatePerHour: 48.50,
       blocks: [
         SmartShiftBlock(
@@ -83,6 +84,36 @@ class DefaultServerSmartShift implements ServerSmartShift {
           score: 88,
           expectedNetRate: 44.00,
         ),
+      ],
+    );
+  }
+}
+
+/// Heatmap from the public json-server `smartShifts` collection.
+class RemoteServerSmartShift implements ServerSmartShift {
+  RemoteServerSmartShift(this._api);
+
+  final ApiClient _api;
+
+  @override
+  Future<SmartShiftData> fetchHeatmap(String dayOfWeek) async {
+    var list = await _api.get('/smartShifts', query: {'dayOfWeek': dayOfWeek});
+    if (list is! List || list.isEmpty) list = await _api.get('/smartShifts');
+    final json = ApiClient.first(list, 'Mapa de calor');
+    return SmartShiftData(
+      dayOfWeek: json['dayOfWeek'] as String,
+      recommendedWindow: json['recommendedWindow'] as String,
+      reason: json['reason'] as String,
+      averageRatePerHour: (json['averageRatePerHour'] as num).toDouble(),
+      blocks: [
+        for (final raw in json['blocks'] as List)
+          SmartShiftBlock(
+            timeRange: (raw as Map)['timeRange'] as String,
+            demandLevel: raw['demandLevel'] as String,
+            score: (raw['score'] as num).toInt(),
+            expectedNetRate: (raw['expectedNetRate'] as num).toDouble(),
+            isRecommended: raw['isRecommended'] as bool? ?? false,
+          ),
       ],
     );
   }

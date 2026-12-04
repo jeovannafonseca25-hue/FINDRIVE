@@ -1,14 +1,14 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
-import 'package:carteira_digital/core/models/goal_model.dart';
-import 'package:carteira_digital/core/models/maintenance_model.dart';
-import 'package:carteira_digital/core/models/shift_model.dart';
-import 'package:carteira_digital/core/models/smart_alert_model.dart';
-import 'package:carteira_digital/core/models/vehicle_model.dart';
-import 'package:carteira_digital/scenes/home/home_coordinator.dart';
-import 'package:carteira_digital/scenes/home/home_factory.dart';
-import 'package:carteira_digital/scenes/home/home_view.dart';
-import 'package:carteira_digital/scenes/home/home_view_model.dart';
-import 'package:carteira_digital/scenes/home/server_home.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
+import 'package:findrive/core/models/goal_model.dart';
+import 'package:findrive/core/models/maintenance_model.dart';
+import 'package:findrive/core/models/shift_model.dart';
+import 'package:findrive/core/models/smart_alert_model.dart';
+import 'package:findrive/core/models/vehicle_model.dart';
+import 'package:findrive/scenes/home/home_coordinator.dart';
+import 'package:findrive/scenes/home/home_factory.dart';
+import 'package:findrive/scenes/home/home_view.dart';
+import 'package:findrive/scenes/home/home_view_model.dart';
+import 'package:findrive/scenes/home/server_home.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -88,6 +88,14 @@ class _FakeServerHome implements ServerHome {
       ridesCompleted: 3,
     );
   }
+
+  int savedShifts = 0;
+
+  @override
+  Future<ShiftModel> updateShift(ShiftModel shift) async {
+    savedShifts++;
+    return shift;
+  }
 }
 
 class _FakeHomeCoordinator implements HomeCoordinator {
@@ -95,7 +103,7 @@ class _FakeHomeCoordinator implements HomeCoordinator {
   void navigateToGoalCalculator(BuildContext context) {}
 
   @override
-  void navigateToSmartShift(BuildContext context) {}
+  void navigateToShifts(BuildContext context) {}
 
   @override
   void navigateToMaintenanceVault(BuildContext context) {}
@@ -110,11 +118,17 @@ class _FakeHomeCoordinator implements HomeCoordinator {
 Widget _app(Widget home) => MaterialApp(theme: AppTheme.dark(), home: home);
 
 void main() {
-  testWidgets('HomeFactory.make builds HomeView and loads data', (tester) async {
-    await tester.pumpWidget(_app(HomeFactory.make(
-      server: _FakeServerHome(),
-      coordinator: _FakeHomeCoordinator(),
-    )));
+  testWidgets('HomeFactory.make builds HomeView and loads data', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        HomeFactory.make(
+          server: _FakeServerHome(),
+          coordinator: _FakeHomeCoordinator(),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(HomeView), findsOneWidget);

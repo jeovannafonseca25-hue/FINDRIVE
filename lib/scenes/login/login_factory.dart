@@ -1,3 +1,5 @@
+import '../../core/di/app_dependencies.dart';
+
 import 'package:flutter/material.dart';
 
 import '../main_nav/main_nav_scaffold.dart';
@@ -9,14 +11,14 @@ import 'server_login.dart';
 /// Assembles the FINDRIVE login scene, injecting its dependencies into the ViewModel.
 abstract final class LoginFactory {
   static Widget make({LoginCoordinator? coordinator, ServerLogin? server}) {
-    final serverLogin = server ?? const DefaultServerLogin();
-    final loginCoordinator = coordinator ??
+    final serverLogin =
+        server ?? RemoteServerLogin(AppDependencies.instance.apiClient);
+    final loginCoordinator =
+        coordinator ??
         DefaultLoginCoordinator(
           onLoginSuccess: (context) {
             Navigator.of(context).pushReplacement(
-              MaterialPageRoute<void>(
-                builder: (_) => const MainNavScaffold(),
-              ),
+              MaterialPageRoute<void>(builder: (_) => const MainNavScaffold()),
             );
           },
         );

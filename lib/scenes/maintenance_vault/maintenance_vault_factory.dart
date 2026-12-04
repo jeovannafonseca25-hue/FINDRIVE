@@ -1,3 +1,5 @@
+import '../../core/di/app_dependencies.dart';
+
 import 'package:flutter/widgets.dart';
 
 import 'maintenance_vault_coordinator.dart';
@@ -11,11 +13,14 @@ abstract final class MaintenanceVaultFactory {
     MaintenanceVaultCoordinator? coordinator,
     ServerMaintenanceVault? server,
   }) {
-    final serverVault = server ?? const DefaultServerMaintenanceVault();
-    final vaultCoordinator = coordinator ?? DefaultMaintenanceVaultCoordinator();
+    final serverVault =
+        server ?? RemoteServerMaintenanceVault(AppDependencies.instance);
+    final vaultCoordinator =
+        coordinator ?? DefaultMaintenanceVaultCoordinator();
     final viewModel = MaintenanceVaultViewModel(
       server: serverVault,
       coordinator: vaultCoordinator,
+      events: AppDependencies.instance.events,
     );
     return MaintenanceVaultView(viewModel: viewModel);
   }

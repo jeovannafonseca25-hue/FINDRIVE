@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:flutter/material.dart';
 
 import 'login_view_model.dart';
@@ -77,6 +77,18 @@ class _LoginViewState extends State<LoginView> {
                     ),
                   ),
                   const Gap.xl(),
+                  if (viewModel.isRegisterMode) ...[
+                    AppTextField(
+                      key: const Key('login_name'),
+                      label: 'Seu nome',
+                      hint: 'ex: Carlos Eduardo',
+                      textInputAction: TextInputAction.next,
+                      prefixIcon: Icons.person_outline,
+                      autofillHints: const [AutofillHints.name],
+                      onChanged: viewModel.onNameChanged,
+                    ),
+                    const Gap.md(),
+                  ],
                   AppTextField(
                     key: const Key('login_email'),
                     label: 'E-mail do motorista',
@@ -107,18 +119,24 @@ class _LoginViewState extends State<LoginView> {
                   const Gap.xl(),
                   AppButton(
                     key: const Key('login_submit'),
-                    label: 'Entrar no FINDRIVE',
+                    label: viewModel.isRegisterMode
+                        ? 'Criar minha conta'
+                        : 'Entrar no FINDRIVE',
                     isLoading: viewModel.isLoading,
                     onPressed: () => viewModel.submit(context),
                   ),
                   const Gap.md(),
                   AppButton.secondary(
                     label: 'Acesso Rápido Demonstração',
-                    onPressed: () {
-                      viewModel.onEmailChanged('carlos.motorista@findrive.app');
-                      viewModel.onPasswordChanged('123456');
-                      viewModel.submit(context);
-                    },
+                    onPressed: () => viewModel.loginAsDemo(context),
+                  ),
+                  const Gap.sm(),
+                  AppButton.text(
+                    key: const Key('login_toggle_mode'),
+                    label: viewModel.isRegisterMode
+                        ? 'Já tenho conta: entrar'
+                        : 'Novo por aqui? Criar conta',
+                    onPressed: viewModel.toggleMode,
                   ),
                 ],
               ),

@@ -1,4 +1,4 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:flutter/material.dart';
 
 import 'overlay_preview_view_model.dart';
@@ -113,7 +113,9 @@ class OverlayPreviewView extends StatelessWidget {
                             color: const Color(0xFF1A1A1A),
                             borderRadius: AppRadius.lgAll,
                             border: Border.all(
-                              color: isViable ? semantics.income : semantics.warning,
+                              color: isViable
+                                  ? semantics.income
+                                  : semantics.warning,
                               width: 1.8,
                             ),
                             boxShadow: const [
@@ -130,7 +132,8 @@ class OverlayPreviewView extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Row(
                                     children: [
@@ -142,20 +145,22 @@ class OverlayPreviewView extends StatelessWidget {
                                         ),
                                         child: Text(
                                           'FINDRIVE',
-                                          style: AppTypography.labelSmall.copyWith(
-                                            fontSize: 9,
-                                            fontWeight: FontWeight.w900,
-                                            color: colorScheme.onPrimary,
-                                          ),
+                                          style: AppTypography.labelSmall
+                                              .copyWith(
+                                                fontSize: 9,
+                                                fontWeight: FontWeight.w900,
+                                                color: colorScheme.onPrimary,
+                                              ),
                                         ),
                                       ),
                                       const Gap.sm(),
                                       Text(
                                         'Checador de Corrida',
-                                        style: AppTypography.labelSmall.copyWith(
-                                          color: Colors.white70,
-                                          fontWeight: FontWeight.w600,
-                                        ),
+                                        style: AppTypography.labelSmall
+                                            .copyWith(
+                                              color: Colors.white70,
+                                              fontWeight: FontWeight.w600,
+                                            ),
                                       ),
                                     ],
                                   ),
@@ -166,8 +171,12 @@ class OverlayPreviewView extends StatelessWidget {
                                     ),
                                     decoration: BoxDecoration(
                                       color: isViable
-                                          ? semantics.income.withValues(alpha: 0.2)
-                                          : semantics.warning.withValues(alpha: 0.2),
+                                          ? semantics.income.withValues(
+                                              alpha: 0.2,
+                                            )
+                                          : semantics.warning.withValues(
+                                              alpha: 0.2,
+                                            ),
                                       borderRadius: AppRadius.pillAll,
                                     ),
                                     child: Text(
@@ -175,7 +184,9 @@ class OverlayPreviewView extends StatelessWidget {
                                       style: AppTypography.labelSmall.copyWith(
                                         fontSize: 10,
                                         fontWeight: FontWeight.w900,
-                                        color: isViable ? semantics.income : semantics.warning,
+                                        color: isViable
+                                            ? semantics.income
+                                            : semantics.warning,
                                       ),
                                     ),
                                   ),
@@ -183,10 +194,12 @@ class OverlayPreviewView extends StatelessWidget {
                               ),
                               const Gap.sm(),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         'Lucro Líquido Real:',
@@ -197,10 +210,13 @@ class OverlayPreviewView extends StatelessWidget {
                                       ),
                                       MoneyText.amount(
                                         viewModel.estimatedNetProfit,
-                                        style: AppTypography.titleLarge.copyWith(
-                                          fontWeight: FontWeight.w900,
-                                          color: isViable ? semantics.income : semantics.warning,
-                                        ),
+                                        style: AppTypography.titleLarge
+                                            .copyWith(
+                                              fontWeight: FontWeight.w900,
+                                              color: isViable
+                                                  ? semantics.income
+                                                  : semantics.warning,
+                                            ),
                                       ),
                                     ],
                                   ),
@@ -216,10 +232,11 @@ class OverlayPreviewView extends StatelessWidget {
                                       ),
                                       Text(
                                         'R\$ ${viewModel.netProfitPerKm.toStringAsFixed(2)} / km',
-                                        style: AppTypography.titleMedium.copyWith(
-                                          fontWeight: FontWeight.w800,
-                                          color: Colors.white,
-                                        ),
+                                        style: AppTypography.titleMedium
+                                            .copyWith(
+                                              fontWeight: FontWeight.w800,
+                                              color: Colors.white,
+                                            ),
                                       ),
                                     ],
                                   ),
@@ -229,7 +246,9 @@ class OverlayPreviewView extends StatelessWidget {
                               Text(
                                 viewModel.viabilityLabel,
                                 style: AppTypography.labelSmall.copyWith(
-                                  color: isViable ? semantics.income : semantics.warning,
+                                  color: isViable
+                                      ? semantics.income
+                                      : semantics.warning,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -255,7 +274,8 @@ class OverlayPreviewView extends StatelessWidget {
                       prefixIcon: Icons.attach_money,
                       onChanged: (val) {
                         final parsed = double.tryParse(val);
-                        if (parsed != null && parsed > 0) viewModel.updateRidePrice(parsed);
+                        if (parsed != null && parsed > 0)
+                          viewModel.updateRidePrice(parsed);
                       },
                     ),
                   ),
@@ -269,7 +289,8 @@ class OverlayPreviewView extends StatelessWidget {
                       prefixIcon: Icons.route_outlined,
                       onChanged: (val) {
                         final parsed = double.tryParse(val);
-                        if (parsed != null && parsed > 0) viewModel.updateRideDistance(parsed);
+                        if (parsed != null && parsed > 0)
+                          viewModel.updateRideDistance(parsed);
                       },
                     ),
                   ),

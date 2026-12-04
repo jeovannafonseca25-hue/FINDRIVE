@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 /// Contrato de navegação a partir do Dashboard Principal (Home).
 abstract interface class HomeCoordinator {
   void navigateToGoalCalculator(BuildContext context);
-  void navigateToSmartShift(BuildContext context);
+  void navigateToShifts(BuildContext context);
   void navigateToMaintenanceVault(BuildContext context);
   void navigateToVehicleSetup(BuildContext context);
   void navigateToOverlay(BuildContext context);
@@ -12,14 +12,14 @@ abstract interface class HomeCoordinator {
 class DefaultHomeCoordinator implements HomeCoordinator {
   DefaultHomeCoordinator({
     this.onOpenGoalCalculator,
-    this.onOpenSmartShift,
+    this.onOpenShifts,
     this.onOpenMaintenanceVault,
     this.onOpenVehicleSetup,
     this.onOpenOverlay,
   });
 
   final void Function(BuildContext context)? onOpenGoalCalculator;
-  final void Function(BuildContext context)? onOpenSmartShift;
+  final void Function(BuildContext context)? onOpenShifts;
   final void Function(BuildContext context)? onOpenMaintenanceVault;
   final void Function(BuildContext context)? onOpenVehicleSetup;
   final void Function(BuildContext context)? onOpenOverlay;
@@ -30,8 +30,8 @@ class DefaultHomeCoordinator implements HomeCoordinator {
   }
 
   @override
-  void navigateToSmartShift(BuildContext context) {
-    onOpenSmartShift?.call(context);
+  void navigateToShifts(BuildContext context) {
+    onOpenShifts?.call(context);
   }
 
   @override

@@ -8,8 +8,8 @@ class OverlayPreviewViewModel extends ChangeNotifier {
   OverlayPreviewViewModel({
     required ServerOverlayPreview server,
     required OverlayPreviewCoordinator coordinator,
-  })  : _server = server,
-        _coordinator = coordinator;
+  }) : _server = server,
+       _coordinator = coordinator;
 
   // ignore: unused_field
   final ServerOverlayPreview _server;
@@ -34,7 +34,8 @@ class OverlayPreviewViewModel extends ChangeNotifier {
   double get estimatedWearCost => _rideDistanceKm * _cpk;
 
   /// Lucro Líquido Real da Corrida:
-  double get estimatedNetProfit => _ridePrice - estimatedFuelCost - estimatedWearCost;
+  double get estimatedNetProfit =>
+      _ridePrice - estimatedFuelCost - estimatedWearCost;
 
   /// Lucro Líquido por KM Rodado:
   double get netProfitPerKm =>

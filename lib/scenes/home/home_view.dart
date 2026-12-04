@@ -1,6 +1,7 @@
-import 'package:carteira_design_system/carteira_design_system.dart';
+import 'package:findrive_design_system/findrive_design_system.dart';
 import 'package:flutter/material.dart';
 
+import '../shared/scene_widgets.dart';
 import 'home_view_model.dart';
 
 class HomeView extends StatefulWidget {
@@ -26,7 +27,21 @@ class _HomeViewState extends State<HomeView> {
         if (viewModel.isLoading) {
           return const AppScaffold(
             title: 'FINDRIVE',
-            body: Center(child: StateView.loading(message: 'Calculando metas e turnos...')),
+            body: Center(
+              child: StateView.loading(message: 'Calculando metas e turnos...'),
+            ),
+          );
+        }
+
+        if (viewModel.shift == null && viewModel.errorMessage != null) {
+          return AppScaffold(
+            title: 'FINDRIVE',
+            body: Center(
+              child: StateView.error(
+                message: viewModel.errorMessage!,
+                onRetry: viewModel.loadData,
+              ),
+            ),
           );
         }
 
@@ -82,7 +97,9 @@ class _HomeViewState extends State<HomeView> {
                               : colorScheme.surfaceContainerHighest,
                           borderRadius: AppRadius.pillAll,
                           border: Border.all(
-                            color: isOnline ? semantics.income : colorScheme.outline,
+                            color: isOnline
+                                ? semantics.income
+                                : colorScheme.outline,
                             width: 1.2,
                           ),
                         ),
@@ -93,7 +110,9 @@ class _HomeViewState extends State<HomeView> {
                               width: 8,
                               height: 8,
                               decoration: BoxDecoration(
-                                color: isOnline ? semantics.income : colorScheme.onSurfaceVariant,
+                                color: isOnline
+                                    ? semantics.income
+                                    : colorScheme.onSurfaceVariant,
                                 shape: BoxShape.circle,
                               ),
                             ),
@@ -101,7 +120,9 @@ class _HomeViewState extends State<HomeView> {
                             Text(
                               isOnline ? 'TURNO ATIVO' : 'OFFLINE',
                               style: AppTypography.labelSmall.copyWith(
-                                color: isOnline ? semantics.income : colorScheme.onSurfaceVariant,
+                                color: isOnline
+                                    ? semantics.income
+                                    : colorScheme.onSurfaceVariant,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
@@ -139,20 +160,32 @@ class _HomeViewState extends State<HomeView> {
                   children: [
                     Expanded(
                       child: AppButton(
-                        label: isOnline ? 'Pausar Turno' : 'Iniciar Turno',
-                        icon: isOnline ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                        label: isOnline ? 'Encerrar turno' : 'Iniciar turno',
+                        icon: isOnline
+                            ? Icons.stop_rounded
+                            : Icons.play_arrow_rounded,
                         onPressed: viewModel.toggleShift,
                       ),
                     ),
                     const Gap.sm(),
                     Expanded(
                       child: AppButton.secondary(
-                        label: '+ Corrida (R\$ 35)',
+                        key: const Key('home_add_ride'),
+                        label: '+ Corrida (${brl(viewModel.averageRideValue)})',
                         icon: Icons.add_circle_outline,
-                        onPressed: () => viewModel.addSimulatedRide(35.0),
+                        onPressed: viewModel.addSimulatedRide,
                       ),
                     ),
                   ],
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: AppButton.text(
+                    key: const Key('home_edit_shift'),
+                    label: 'Editar turno, horários e almoço',
+                    icon: Icons.edit_calendar_outlined,
+                    onPressed: () => viewModel.openShifts(context),
+                  ),
                 ),
                 const Gap.lg(),
 

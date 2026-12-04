@@ -12,7 +12,8 @@ abstract final class OverlayPreviewFactory {
     ServerOverlayPreview? server,
   }) {
     final serverOverlay = server ?? const DefaultServerOverlayPreview();
-    final overlayCoordinator = coordinator ?? DefaultOverlayPreviewCoordinator();
+    final overlayCoordinator =
+        coordinator ?? DefaultOverlayPreviewCoordinator();
     final viewModel = OverlayPreviewViewModel(
       server: serverOverlay,
       coordinator: overlayCoordinator,
