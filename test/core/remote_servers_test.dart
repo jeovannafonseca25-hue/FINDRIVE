@@ -18,6 +18,36 @@ http.Response _json(Object body, [int status = 200]) => http.Response(
 );
 
 void main() {
+  group('ApiClient', () {
+    test('expired token clears the session and calls onSessionExpired',
+        () async {
+      final store = InMemorySessionStore(
+        const Session(token: 'old', userId: 1, email: 'a@b.c', name: 'A'),
+      );
+      var expiredCalls = 0;
+      final api = ApiClient(
+        sessionStore: store,
+        baseUrl: 'http://api',
+        httpClient: MockClient((_) async => _json('jwt expired', 401)),
+      )..onSessionExpired = () => expiredCalls++;
+
+      await expectLater(
+        api.patch('/goals/1', {'x': 1}),
+        throwsA(
+          isA<ApiException>()
+              .having((e) => e.statusCode, 'statusCode', 401)
+              .having(
+                (e) => e.message,
+                'message',
+                'sua sessão expirou. Entre de novo.',
+              ),
+        ),
+      );
+      expect(store.current, isNull);
+      expect(expiredCalls, 1);
+    });
+  });
+
   group('RemoteServerLogin', () {
     test('saves the session returned by /login', () async {
       final store = InMemorySessionStore();

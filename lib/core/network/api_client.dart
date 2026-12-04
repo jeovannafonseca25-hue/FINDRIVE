@@ -23,6 +23,11 @@ class ApiClient {
 
   SessionStore get sessionStore => _sessionStore;
 
+  /// Called once when the server rejects the saved token (expired or
+  /// invalid). The session is already cleared; the app sends the driver
+  /// back to the login screen.
+  void Function()? onSessionExpired;
+
   Future<dynamic> get(String path, {Map<String, String>? query}) =>
       _send('GET', path, query: query);
 
@@ -62,6 +67,17 @@ class ApiClient {
     final decoded = text.isEmpty ? null : jsonDecode(text);
     if (response.statusCode >= 200 && response.statusCode < 300) {
       return decoded;
+    }
+    if (response.statusCode == 401 && token != null) {
+      // Only the first rejected request clears the session and redirects.
+      if (_sessionStore.current?.token == token) {
+        await _sessionStore.clear();
+        onSessionExpired?.call();
+      }
+      throw const ApiException(
+        statusCode: 401,
+        message: 'sua sessão expirou. Entre de novo.',
+      );
     }
     throw ApiException(
       statusCode: response.statusCode,
